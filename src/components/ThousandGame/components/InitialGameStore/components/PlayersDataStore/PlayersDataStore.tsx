@@ -3,7 +3,6 @@ import type {
     contextPlayerDataType,
     PlayersDataStateType,
     Player,
-    overtakenPlayerState,
     overtakenPlayerStateType
 } from "./types.ts";
 import {playersName, START_ZONE} from "../../../../constants.ts";
@@ -69,10 +68,25 @@ export function PlayersDataStore({children}: PropsWithChildren) {
         }))
     }
 
+    function rematchButtonPlayersDataState(){
+        setPlayersDataState((prevState:Partial<PlayersDataStateType>) => {
+            const newState = {...prevState}
+            newState.activePlayer = "firstPlayer"
+            const restartPlayer = initPlayersDataState.firstPlayer
+            for (const playerName of playersName){
+                if(prevState[playerName]){
+                    newState[playerName] = {...restartPlayer,name:newState[playerName].name}
+                }
+            }
+            return newState
+        })
+    }
+
     const contextPlayerData = {
         playersDataState: playersDataState,
         setPlayersDataState: handlePlayersDataState,
-        addPlayerToPlayersDataState: addPlayerToPlayersDataState
+        addPlayerToPlayersDataState: addPlayerToPlayersDataState,
+        rematchButtonPlayersDataState: rematchButtonPlayersDataState
     }
 
 

@@ -33,5 +33,6 @@ export type contextPlayerDataType = {
     setPlayersDataState: (activePlayerState?: Partial<Player>,
                           inActivePlayerState?: Partial<Player>,
                           setActivePlayer?: boolean | undefined) => void,
-    addPlayerToPlayersDataState: () => void
+    addPlayerToPlayersDataState: () => void,
+    rematchButtonPlayersDataState: () => void,
 }

@@ -12,16 +12,21 @@ type PassTheTurnPropsType = {
 
 export function Rematch(props: PassTheTurnPropsType) {
     const {setStageDataState, contextPlayerData} = props;
-    const activePlayer = contextPlayerData.playersDataState.activePlayer;
-    const inactivePlayer = activePlayer !== 'firstPlayer' ? 'firstPlayer' : 'secondPlayer';
-    const activePlayerState = activePlayer !== 'firstPlayer';
+    // const activePlayer = contextPlayerData.playersDataState.activePlayer;
+    // const inactivePlayer = activePlayer !== 'firstPlayer' ? 'firstPlayer' : 'secondPlayer';
+    // const activePlayerState = activePlayer !== 'firstPlayer';
+
+    // const onClickHandler = () => {
+    //     contextPlayerData.setPlayersDataState(
+    //         {...initPlayersDataState[activePlayer],name:contextPlayerData.playersDataState[activePlayer].name},
+    //         {...initPlayersDataState[inactivePlayer],name:contextPlayerData.playersDataState[inactivePlayer].name},
+    //         activePlayerState
+    //     );
+    //     setStageDataState(initStageDataState)
+    // }
 
     const onClickHandler = () => {
-        contextPlayerData.setPlayersDataState(
-            {...initPlayersDataState[activePlayer],name:contextPlayerData.playersDataState[activePlayer].name},
-            {...initPlayersDataState[inactivePlayer],name:contextPlayerData.playersDataState[inactivePlayer].name},
-            activePlayerState
-        );
+        contextPlayerData.rematchButtonPlayersDataState()
         setStageDataState(initStageDataState)
     }
 

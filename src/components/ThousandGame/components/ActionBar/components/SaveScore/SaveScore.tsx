@@ -107,10 +107,13 @@ export function SaveScore(props: SaveScorePropsType) {
         if (points > boundaryPointsOfActivePlayer) {
             const randomNumber = Math.floor(Math.random() * 101);
             let limit = 100;
+            const futureBoundaryPoints = updateBoundaryPoints(futurePoints)
+            if (futureBoundaryPoints) limit = limit + (futureBoundaryPoints.boundaryPoints - 50);
             limit = limit - (20 * (5 - avalibleDiceAmount))
-            if (boundaryPointsOfActivePlayer) limit += 50;
+            if (boundaryPointsOfActivePlayer) limit -= 50;
             if (randomNumber >= limit) {
-                console.log("SaveScore")
+                console.log("randomNumber",randomNumber)
+                console.log("limit",limit)
                 onClickHandler()
             }
         }
