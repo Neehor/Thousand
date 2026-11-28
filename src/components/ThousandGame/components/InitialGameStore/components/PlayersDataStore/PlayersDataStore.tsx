@@ -53,7 +53,6 @@ export function PlayersDataStore({children}: PropsWithChildren) {
                 if (playersDataState[playersName[index + 1]] && index !== 5) newState.activePlayer = playersName[index + 1];
                 else newState.activePlayer = playersName[0]
             }
-            console.log(newState)
             return newState;
         })
     }

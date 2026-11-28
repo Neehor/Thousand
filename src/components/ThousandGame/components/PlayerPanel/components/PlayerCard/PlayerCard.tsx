@@ -5,12 +5,13 @@ import type {contextPlayerDataType} from "../../../InitialGameStore/components/P
 
 type PlayerCardPropsType = {
     player: Player;
+    playerName: string;
     isActive: boolean;
     setPlayersDataState: contextPlayerDataType["setPlayersDataState"];
 }
 
 export function PlayerCard(props: PlayerCardPropsType) {
-    const {player, isActive, setPlayersDataState} = props;
+    const {player, isActive, setPlayersDataState,playerName} = props;
     const [inputValue, setInputValue] = useState(player.name);
 
     const onBlurHandler = () => {
@@ -20,6 +21,11 @@ export function PlayerCard(props: PlayerCardPropsType) {
         } else {
             setInputValue(player.name)
         }
+    }
+
+    function onClickHandler() {
+        setInputValue("AL")
+        setPlayersDataState(undefined,{name:playerName,overtakenPlayerState:{name:"AL"}})
     }
 
 
@@ -35,6 +41,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
                            e.currentTarget.blur()
                        }
                    }}/>
+            <button onClick={onClickHandler}>*</button>
             <span>SCORE: {player.score}</span>
         </article>
     )

@@ -1,26 +1,31 @@
 import type {StageDataStateType} from "../../../InitialGameStore/components/StageDataStore/types";
 import type {
     contextPlayerDataType,
-    PlayersDataStateType
+    // PlayersDataStateType
 } from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {playersName, SCORE_DEDUCTION_VALUE} from "../../../../constants";
 import {initStageDataState} from "../../../InitialGameStore/components/StageDataStore/StageDataStore";
 import type {Player} from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {updateBoundaryPoints} from "../commons/updateBoundaryPoints";
 import {GameButton} from "../commons/GameButton";
+import {useEffect, useRef} from "react";
+// import {timer} from "../ThrowDice"
+
 
 type SaveScorePropsType = {
     points: number;
+    avalibleDiceAmount: number;
     setStageDataState: (stageData: StageDataStateType) => void;
     contextPlayerData: contextPlayerDataType;
 }
 
 export function SaveScore(props: SaveScorePropsType) {
-    const {points, setStageDataState, contextPlayerData} = props;
+    const {points, setStageDataState, contextPlayerData,avalibleDiceAmount} = props;
     const activePlayer = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer];
     // const inActivePlayer = contextPlayerData.playersDataState.activePlayer !== 'firstPlayer' ? contextPlayerData.playersDataState['firstPlayer'] : contextPlayerData.playersDataState['secondPlayer'];
     const boundaryPointsOfActivePlayer = activePlayer.boundaryPoints;
     const futurePoints = points + activePlayer.score;
+    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const isInactiveOvertaken = (futurePoints: number, activePlayerScore: number, inActivePlayer: Player) => {
         if (activePlayerScore <= inActivePlayer.score && !(inActivePlayer.countRedZone === 0 && inActivePlayer.boundaryPoints)) {
@@ -45,7 +50,7 @@ export function SaveScore(props: SaveScorePropsType) {
     }
 
     const updatePlayersData = () => {
-        let overtakenPlayer = getOvertakenPlayer(futurePoints,activePlayer.score,contextPlayerData)
+        let overtakenPlayer = getOvertakenPlayer(futurePoints, activePlayer.score, contextPlayerData)
         if (overtakenPlayer) {
             contextPlayerData.setPlayersDataState(
                 {
@@ -53,24 +58,26 @@ export function SaveScore(props: SaveScorePropsType) {
                     ...updateBoundaryPoints(futurePoints)
                 },
                 {
-                    name:overtakenPlayer,
-                    overtakenPlayerState:{score: contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE,
-                    ...updateBoundaryPoints(contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE)}
+                    name: overtakenPlayer,
+                    overtakenPlayerState: {
+                        score: contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE,
+                        ...updateBoundaryPoints(contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE)
+                    }
                 },
                 true
             )
-                // if (isInactiveOvertaken(futurePoints, activePlayer.score, inActivePlayer)) {
-        //     contextPlayerData.setPlayersDataState(
-        //         {
-        //             score: futurePoints,
-        //             ...updateBoundaryPoints(futurePoints)
-        //         },
-        //         {
-        //             score: inActivePlayer.score - SCORE_DEDUCTION_VALUE,
-        //             ...updateBoundaryPoints(inActivePlayer.score - SCORE_DEDUCTION_VALUE)
-        //         },
-        //         true
-        //     )
+            // if (isInactiveOvertaken(futurePoints, activePlayer.score, inActivePlayer)) {
+            //     contextPlayerData.setPlayersDataState(
+            //         {
+            //             score: futurePoints,
+            //             ...updateBoundaryPoints(futurePoints)
+            //         },
+            //         {
+            //             score: inActivePlayer.score - SCORE_DEDUCTION_VALUE,
+            //             ...updateBoundaryPoints(inActivePlayer.score - SCORE_DEDUCTION_VALUE)
+            //         },
+            //         true
+            //     )
         } else {
             contextPlayerData.setPlayersDataState(
                 {
@@ -89,11 +96,54 @@ export function SaveScore(props: SaveScorePropsType) {
     }
 
 
+
+    // let timer
+    //
+    // if(activePlayer.name === "AL" && !timer){
+    //   timer = setTimeout(choiceToSave, 1000);
+    // }
+
+    function choiceToSave() {
+        if (points > boundaryPointsOfActivePlayer) {
+            const randomNumber = Math.floor(Math.random() * 101);
+            let limit = 100;
+            limit = limit - (20 * (5 - avalibleDiceAmount))
+            if (boundaryPointsOfActivePlayer) limit += 50;
+            if (randomNumber >= limit) {
+                console.log("SaveScore")
+                onClickHandler()
+            }
+        }
+    }
+
+
+
+
+    useEffect(() => {
+        if (activePlayer.name !== "AL") return;
+        if (timeoutRef.current !== null) return;
+        timeoutRef.current = setTimeout(() => {
+            choiceToSave()
+            timeoutRef.current = null;
+        }, 1000);
+
+        return () => {
+            if (timeoutRef.current !== null) {
+                clearTimeout(timeoutRef.current);
+                timeoutRef.current = null;
+            }
+        };
+    }, [points]);
+
     return (
-        <GameButton
-            title={"SAVE SCORE"}
-            onClick={onClickHandler}
-            disabled={points < boundaryPointsOfActivePlayer}
-        />
+        <>
+            {activePlayer.name !== "AL" &&
+                <GameButton
+                    title={"SAVE SCORE"}
+                    onClick={onClickHandler}
+                    disabled={points < boundaryPointsOfActivePlayer}
+                />
+            }
+        </>
     )
 }

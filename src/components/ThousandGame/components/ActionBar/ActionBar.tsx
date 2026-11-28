@@ -10,7 +10,6 @@ import styles from "./ActionBar.module.css";
 export function ActionBar() {
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
-    console.log(playersDataState)
 
 
     return (
@@ -33,6 +32,7 @@ export function ActionBar() {
                                 />
                                 <StagePoints points={stageDataState.stageDataState.stagePoints}/>
                                 <SaveScore
+                                    avalibleDiceAmount={stageDataState.stageDataState.availableDice}
                                     points={stageDataState.stageDataState.stagePoints}
                                     setStageDataState={stageDataState.setStageDataState}
                                     contextPlayerData={playersDataState}

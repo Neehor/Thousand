@@ -4,6 +4,7 @@ import type {contextPlayerDataType} from "../../../InitialGameStore/components/P
 import type {contextStageDataType, StageState} from "../../../InitialGameStore/components/StageDataStore/types.ts";
 import {GameButton} from "../commons/GameButton";
 import {MAX_AVAILABLE_DICE} from "../../../../constants";
+import {useEffect} from "react";
 
 type ThrowDiceType = {
     contextStageData: contextStageDataType,
@@ -14,6 +15,7 @@ type resultType = {
     newStageState: StageState
     newStagePoints: number
 }
+
 
 function checkResultTurnFunc(newStagePoints: number, stagePoints: number, score: number) {
     const futurePoints = newStagePoints + stagePoints + score;
@@ -68,10 +70,30 @@ export function ThrowDice(props: ThrowDiceType) {
     }
 
 
+
+    useEffect(() => {
+        console.log("ThrowDice")
+        let timer : ReturnType<typeof setTimeout> | undefined;
+        if(contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name === "AL"){
+            console.log("Al Throw")
+            timer = setTimeout(getSetRandomDice, 2000);
+        }
+
+        return () => {if(timer) clearTimeout(timer)}
+    }, [contextStageData]);
+
+
+
+
+
     return (
-        <GameButton
-            title={"THROW DICE"}
-            onClick={getSetRandomDice}
-        />
+        <>
+            {contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" &&
+                <GameButton
+                    title={"THROW DICE"}
+                    onClick={getSetRandomDice}
+                />
+            }
+        </>
     )
 }

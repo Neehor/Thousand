@@ -15,6 +15,7 @@ export function PlayerPanel() {
                         player={contextPlayerData.playersDataState[playerName]}
                         isActive={contextPlayerData.playersDataState.activePlayer === playerName}
                         setPlayersDataState={contextPlayerData.setPlayersDataState}
+                        playerName={playerName}
                     />
                 }
             })}

@@ -24,7 +24,7 @@ export type PlayerKey =
     | "sixthPlayer";
 
 export type overtakenPlayerStateType = {
-    name: string,
+    name: PlayerKey,
     overtakenPlayerState:Partial<Player>
 }
 
