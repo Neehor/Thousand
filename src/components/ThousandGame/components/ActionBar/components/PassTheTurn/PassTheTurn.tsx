@@ -6,7 +6,7 @@ import type {
 import {SCORE_DEDUCTION_VALUE} from "../../../../constants.ts";
 import {updateBoundaryPoints} from "../commons/updateBoundaryPoints.ts";
 import {GameButton} from "../commons/GameButton";
-import {useEffect,useRef} from "react";
+import {useEffect, useRef} from "react";
 
 type PassTheTurnPropsType = {
     points: number
@@ -40,7 +40,6 @@ export function PassTheTurn(props: PassTheTurnPropsType) {
         contextPlayerData.setPlayersDataState({...checkEndScore(activePlayerData, points)}, undefined, true);
         setStageDataState(initStageDataState);
     }
-
 
 
     useEffect(() => {
@@ -84,13 +83,12 @@ export function PassTheTurn(props: PassTheTurnPropsType) {
     // }, []);
 
     return (
-        <>
-            {contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" &&
-                <GameButton
-                    title={'PASS THE TURN'}
-                    onClick={onClickHandler}
-                />
-            }
-        </>
+        <GameButton
+            title={'PASS THE TURN'}
+            onClick={onClickHandler}
+            style={{
+                visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" ? "visible" : "hidden"
+            }}
+        />
     )
 }

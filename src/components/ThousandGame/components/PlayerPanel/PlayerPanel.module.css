@@ -7,3 +7,16 @@
     width: 26rem;
     gap: 8px;
 }
+
+.addButton {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid var(--inactive-game-color);
+    border-radius: 4px;
+    background: transparent;
+    font-size: 18px;
+}

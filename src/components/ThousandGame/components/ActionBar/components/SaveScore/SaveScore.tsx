@@ -20,7 +20,7 @@ type SaveScorePropsType = {
 }
 
 export function SaveScore(props: SaveScorePropsType) {
-    const {points, setStageDataState, contextPlayerData,avalibleDiceAmount} = props;
+    const {points, setStageDataState, contextPlayerData, avalibleDiceAmount} = props;
     const activePlayer = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer];
     // const inActivePlayer = contextPlayerData.playersDataState.activePlayer !== 'firstPlayer' ? contextPlayerData.playersDataState['firstPlayer'] : contextPlayerData.playersDataState['secondPlayer'];
     const boundaryPointsOfActivePlayer = activePlayer.boundaryPoints;
@@ -96,7 +96,6 @@ export function SaveScore(props: SaveScorePropsType) {
     }
 
 
-
     // let timer
     //
     // if(activePlayer.name === "AL" && !timer){
@@ -108,18 +107,28 @@ export function SaveScore(props: SaveScorePropsType) {
             const randomNumber = Math.floor(Math.random() * 101);
             let limit = 100;
             const futureBoundaryPoints = updateBoundaryPoints(futurePoints)
-            if (futureBoundaryPoints) limit = limit + (futureBoundaryPoints.boundaryPoints - 50);
-            limit = limit - (20 * (5 - avalibleDiceAmount))
+            if (points >= 50) {
+                if (points >= 100) limit = 100 - 25;
+                else limit = 100 - 10;
+            }
+            console.log("limit", limit)
+            if (futureBoundaryPoints.boundaryPoints) limit = limit + (futureBoundaryPoints.boundaryPoints - 50);
+            console.log("limit", limit)
+            if (avalibleDiceAmount !== 0) {
+                limit = limit - (15 * (5 - avalibleDiceAmount))
+            } else {
+                limit = limit + 30;
+            }
+            console.log("limit", limit)
             if (boundaryPointsOfActivePlayer) limit -= 50;
+            console.log("randomNumber", randomNumber)
+            console.log("limit", limit)
             if (randomNumber >= limit) {
-                console.log("randomNumber",randomNumber)
-                console.log("limit",limit)
+                console.log("save score", points)
                 onClickHandler()
             }
         }
     }
-
-
 
 
     useEffect(() => {
@@ -128,7 +137,7 @@ export function SaveScore(props: SaveScorePropsType) {
         timeoutRef.current = setTimeout(() => {
             choiceToSave()
             timeoutRef.current = null;
-        }, 1000);
+        }, 2000);
 
         return () => {
             if (timeoutRef.current !== null) {
@@ -139,14 +148,13 @@ export function SaveScore(props: SaveScorePropsType) {
     }, [points]);
 
     return (
-        <>
-            {activePlayer.name !== "AL" &&
-                <GameButton
-                    title={"SAVE SCORE"}
-                    onClick={onClickHandler}
-                    disabled={points < boundaryPointsOfActivePlayer}
-                />
-            }
-        </>
+        <GameButton
+            title={"SAVE SCORE"}
+            onClick={onClickHandler}
+            disabled={points < boundaryPointsOfActivePlayer}
+            style={{
+                visibility: activePlayer.name !== "AL" ? "visible" : "hidden"
+            }}
+        />
     )
 }

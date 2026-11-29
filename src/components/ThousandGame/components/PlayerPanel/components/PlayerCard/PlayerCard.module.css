@@ -34,3 +34,16 @@ span {
     letter-spacing: -0.08em;
     text-transform: uppercase;
 }
+
+.aIButton {
+    width: 15px;
+    height: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid var(--border-system-button);
+    border-radius: 4px;
+    background: transparent;
+    font-size: 18px;
+}

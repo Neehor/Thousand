@@ -70,30 +70,25 @@ export function ThrowDice(props: ThrowDiceType) {
     }
 
 
-
     useEffect(() => {
-        console.log("ThrowDice")
-        let timer : ReturnType<typeof setTimeout> | undefined;
-        if(contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name === "AL"){
-            console.log("Al Throw")
-            timer = setTimeout(getSetRandomDice, 2000);
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        if (contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name === "AL") {
+            timer = setTimeout(getSetRandomDice, 2500);
         }
 
-        return () => {if(timer) clearTimeout(timer)}
+        return () => {
+            if (timer) clearTimeout(timer)
+        }
     }, [contextStageData]);
 
 
-
-
-
     return (
-        <>
-            {contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" &&
-                <GameButton
-                    title={"THROW DICE"}
-                    onClick={getSetRandomDice}
-                />
-            }
-        </>
+        <GameButton
+            title={"THROW DICE"}
+            onClick={getSetRandomDice}
+            style={{
+                visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" ? "visible" : "hidden"
+            }}
+        />
     )
 }

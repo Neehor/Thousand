@@ -52,7 +52,7 @@ export function PlayerPanel() {
 
             {/*{!contextPlayerData.playersDataState.thirdPlayer && <button onClick={contextPlayerData.addPlayerToPlayersDataState}> + </button>}*/}
             {!contextPlayerData.playersDataState.sixthPlayer &&
-                <button onClick={contextPlayerData.addPlayerToPlayersDataState}> + </button>}
+                <button className={styles.addButton} onClick={contextPlayerData.addPlayerToPlayersDataState}> + </button>}
         </section>
     )
 }

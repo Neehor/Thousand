@@ -41,7 +41,11 @@ export function PlayerCard(props: PlayerCardPropsType) {
                            e.currentTarget.blur()
                        }
                    }}/>
-            <button onClick={onClickHandler}>*</button>
+            <button
+                className={styles.aIButton}
+                onClick={onClickHandler}
+                style={{visibility: inputValue !== "AL" ? "visible" : "hidden"}}
+            >@  </button>
             <span>SCORE: {player.score}</span>
         </article>
     )
