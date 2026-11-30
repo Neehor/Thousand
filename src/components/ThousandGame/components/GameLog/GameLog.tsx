@@ -38,7 +38,7 @@ export function GameLog() {
 
         //  1. The player exceeded 1000 points (over the score limit).
         if (previousTurnCP.score > lastTurnCP.score &&
-            !(anotherPlayers) &&
+            !(anotherPlayers.length) &&
             !(previousTurnCP.countRedZone === 3 && (lastTurnCP.countRedZone === 1 || lastTurnCP.countRedZone === 0))
         ) {
             gameLogs.push(`${previousTurnCP.name} was rolling over 1000`)
@@ -88,7 +88,7 @@ export function GameLog() {
             gameLogs.push(`Start new game!`)
         }
 
-        if (anotherPlayers) {
+        if (anotherPlayers.length) {
             for (const anotherPlayer of anotherPlayers) {
                 const lastTurnAP = checkContextPlayer.playersDataState[anotherPlayer];
                 const previousTurnAP = previousTurnInfo[anotherPlayer];

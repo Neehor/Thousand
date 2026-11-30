@@ -43,7 +43,7 @@ export function PassTheTurn(props: PassTheTurnPropsType) {
 
 
     useEffect(() => {
-        if (activePlayerData.name !== "AL") return;
+        if (activePlayerData.name.slice(0, -2) !== "Bot") return;
         if (timeoutRef.current !== null) return;
         timeoutRef.current = setTimeout(() => {
             onClickHandler()
@@ -87,7 +87,7 @@ export function PassTheTurn(props: PassTheTurnPropsType) {
             title={'PASS THE TURN'}
             onClick={onClickHandler}
             style={{
-                visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" ? "visible" : "hidden"
+                visibility: activePlayerData.name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
             }}
         />
     )

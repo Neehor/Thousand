@@ -2,6 +2,7 @@ import {useState} from "react";
 import styles from "./PlayerCard.module.css";
 import type {Player} from "../../../InitialGameStore/components/PlayersDataStore/types";
 import type {contextPlayerDataType} from "../../../InitialGameStore/components/PlayersDataStore/types";
+import {playersName} from "../../../../constants.ts";
 
 type PlayerCardPropsType = {
     player: Player;
@@ -24,8 +25,9 @@ export function PlayerCard(props: PlayerCardPropsType) {
     }
 
     function onClickHandler() {
-        setInputValue("AL")
-        setPlayersDataState(undefined,[{name:playerName,overtakenPlayerState:{name:"AL"}}])
+        const botName = "Bot-" + (playersName.findIndex(playersName => playersName === playerName) + 1);
+        setInputValue(botName)
+        setPlayersDataState(undefined,[{name:playerName,overtakenPlayerState:{name:botName}}])
     }
 
 
@@ -44,7 +46,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
             <button
                 className={styles.aIButton}
                 onClick={onClickHandler}
-                style={{visibility: inputValue !== "AL" ? "visible" : "hidden"}}
+                style={{visibility: inputValue.slice(0, -2) !== "Bot" ? "visible" : "hidden"}}
             >@  </button>
             <span>SCORE: {player.score}</span>
         </article>

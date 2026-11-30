@@ -6,6 +6,17 @@ import {playersName} from "../../constants.ts";
 export function PlayerPanel() {
     const contextPlayerData = usePlayersDataStateContext();
 
+    function checkAddPlayer(){
+        for (const player in contextPlayerData.playersDataState) {
+            if (contextPlayerData.playersDataState[player].score !== undefined) {
+                if(contextPlayerData.playersDataState[player].score !== 0) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
 
     return (
         <section className={`${styles.playerPanel}`}>
@@ -52,7 +63,7 @@ export function PlayerPanel() {
             {/*/>}*/}
 
             {/*{!contextPlayerData.playersDataState.thirdPlayer && <button onClick={contextPlayerData.addPlayerToPlayersDataState}> + </button>}*/}
-            {!contextPlayerData.playersDataState.sixthPlayer &&
+            {!contextPlayerData.playersDataState.sixthPlayer && checkAddPlayer() &&
                 <button className={styles.addButton} onClick={contextPlayerData.addPlayerToPlayersDataState}> + </button>}
         </section>
     )

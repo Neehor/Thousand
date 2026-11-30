@@ -118,20 +118,14 @@ export function SaveScore(props: SaveScorePropsType) {
                 if (points >= 100) limit = 100 - 25;
                 else limit = 100 - 10;
             }
-            console.log("limit", limit)
             if (futureBoundaryPoints.boundaryPoints) limit = limit + (futureBoundaryPoints.boundaryPoints - 50);
-            console.log("limit", limit)
             if (avalibleDiceAmount !== 0) {
                 limit = limit - (15 * (5 - avalibleDiceAmount))
             } else {
                 limit = limit + 30;
             }
-            console.log("limit", limit)
             if (boundaryPointsOfActivePlayer) limit -= 50;
-            console.log("randomNumber", randomNumber)
-            console.log("limit", limit)
             if (randomNumber >= limit) {
-                console.log("save score", points)
                 onClickHandler()
             }
         }
@@ -139,7 +133,7 @@ export function SaveScore(props: SaveScorePropsType) {
 
 
     useEffect(() => {
-        if (activePlayer.name !== "AL") return;
+        if (activePlayer.name.slice(0, -2) !== "Bot") return;
         if (timeoutRef.current !== null) return;
         timeoutRef.current = setTimeout(() => {
             choiceToSave()
@@ -160,7 +154,7 @@ export function SaveScore(props: SaveScorePropsType) {
             onClick={onClickHandler}
             disabled={points < boundaryPointsOfActivePlayer}
             style={{
-                visibility: activePlayer.name !== "AL" ? "visible" : "hidden"
+                visibility: activePlayer.name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
             }}
         />
     )

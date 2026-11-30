@@ -35,7 +35,6 @@ export function PlayersDataStore({children}: PropsWithChildren) {
 
 
             if (overtakenPlayerState) {
-                console.log("overtakenPlayer",overtakenPlayerState)
                 for (let overtakenPlayer of overtakenPlayerState) {
                     newState[overtakenPlayer.name] = {
                         ...newState[overtakenPlayer.name],

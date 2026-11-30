@@ -72,7 +72,7 @@ export function ThrowDice(props: ThrowDiceType) {
 
     useEffect(() => {
         let timer: ReturnType<typeof setTimeout> | undefined;
-        if (contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name === "AL") {
+        if (contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name.slice(0, -2) === "Bot") {
             timer = setTimeout(getSetRandomDice, 2500);
         }
 
@@ -87,7 +87,7 @@ export function ThrowDice(props: ThrowDiceType) {
             title={"THROW DICE"}
             onClick={getSetRandomDice}
             style={{
-                visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name !== "AL" ? "visible" : "hidden"
+                visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
             }}
         />
     )
