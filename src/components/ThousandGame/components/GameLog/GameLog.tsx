@@ -13,12 +13,12 @@ export function GameLog() {
     useEffect(() => {
 
         const checkedPlayer = previousTurnInfo.activePlayer
-        let anotherPlayer
+        const anotherPlayers = [];
         for (const namePlayer of playersName) {
-            if(checkContextPlayer.playersDataState[namePlayer]) {
+            if (checkContextPlayer.playersDataState[namePlayer]) {
                 if (namePlayer !== checkedPlayer && checkContextPlayer.playersDataState[namePlayer].score !== 0) {
                     if (checkContextPlayer.playersDataState[namePlayer].score !== previousTurnInfo[namePlayer].score) {
-                        anotherPlayer = namePlayer;
+                        anotherPlayers.push(namePlayer);
                     }
                 }
             }
@@ -38,7 +38,7 @@ export function GameLog() {
 
         //  1. The player exceeded 1000 points (over the score limit).
         if (previousTurnCP.score > lastTurnCP.score &&
-            !(anotherPlayer) &&
+            !(anotherPlayers) &&
             !(previousTurnCP.countRedZone === 3 && (lastTurnCP.countRedZone === 1 || lastTurnCP.countRedZone === 0))
         ) {
             gameLogs.push(`${previousTurnCP.name} was rolling over 1000`)
@@ -88,36 +88,37 @@ export function GameLog() {
             gameLogs.push(`Start new game!`)
         }
 
-        if (anotherPlayer) {
-            const lastTurnAP = checkContextPlayer.playersDataState[anotherPlayer];
-            const previousTurnAP = previousTurnInfo[anotherPlayer];
+        if (anotherPlayers) {
+            for (const anotherPlayer of anotherPlayers) {
+                const lastTurnAP = checkContextPlayer.playersDataState[anotherPlayer];
+                const previousTurnAP = previousTurnInfo[anotherPlayer];
 
-            if (previousTurnAP.score > lastTurnAP.score) {
-                gameLogs.push(`${previousTurnAP.name} was overtaken by ${previousTurnCP.name}`);
-            }
-
-            if (previousTurnAP.score > lastTurnAP.score) {
-                gameLogs.push(`${previousTurnAP.name} fell by 50 points`)
-            }
-
-            if (previousTurnAP.countRedZone !== lastTurnAP.countRedZone) {
-                if (lastTurnAP.countRedZone === 0) {
-                    gameLogs.push(`${previousTurnAP.name} left the Red Zone`);
+                if (previousTurnAP.score > lastTurnAP.score) {
+                    gameLogs.push(`${previousTurnAP.name} was overtaken by ${previousTurnCP.name}`);
                 }
 
-                if (previousTurnAP.countRedZone === 0) {
-                    gameLogs.push(`${previousTurnAP.name} enter to Red Zone and needs to roll a ${lastTurnAP.boundaryPoints} to get out`)
+                if (previousTurnAP.score > lastTurnAP.score) {
+                    gameLogs.push(`${previousTurnAP.name} fell by 50 points`)
+                }
+
+                if (previousTurnAP.countRedZone !== lastTurnAP.countRedZone) {
+                    if (lastTurnAP.countRedZone === 0) {
+                        gameLogs.push(`${previousTurnAP.name} left the Red Zone`);
+                    }
+
+                    if (previousTurnAP.countRedZone === 0) {
+                        gameLogs.push(`${previousTurnAP.name} enter to Red Zone and needs to roll a ${lastTurnAP.boundaryPoints} to get out`)
+                    }
+                }
+
+                if (
+                    previousTurnAP.boundaryPoints > 0 &&
+                    lastTurnAP.boundaryPoints > 0 &&
+                    previousTurnAP.boundaryPoints !== lastTurnAP.boundaryPoints
+                ) {
+                    gameLogs.push(`${previousTurnAP.name} re-entered the Red Zone and needs to roll a ${lastTurnAP.boundaryPoints} to get out`);
                 }
             }
-
-            if (
-                previousTurnAP.boundaryPoints > 0 &&
-                lastTurnAP.boundaryPoints > 0 &&
-                previousTurnAP.boundaryPoints !== lastTurnAP.boundaryPoints
-            ) {
-                gameLogs.push(`${previousTurnAP.name} re-entered the Red Zone and needs to roll a ${lastTurnAP.boundaryPoints} to get out`);
-            }
-
         }
 
         // // Determine why the player lost points. One of the following applies:

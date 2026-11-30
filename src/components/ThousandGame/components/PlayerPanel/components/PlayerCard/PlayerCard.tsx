@@ -25,7 +25,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
 
     function onClickHandler() {
         setInputValue("AL")
-        setPlayersDataState(undefined,{name:playerName,overtakenPlayerState:{name:"AL"}})
+        setPlayersDataState(undefined,[{name:playerName,overtakenPlayerState:{name:"AL"}}])
     }
 
 

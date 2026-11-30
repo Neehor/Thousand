@@ -34,19 +34,31 @@ export function SaveScore(props: SaveScorePropsType) {
     }
 
     const getOvertakenPlayer = (futurePoints: number, activePlayerScore: number, contextPlayerData: contextPlayerDataType) => {
-        let overtakenPlayer;
+        const overtakenPlayer = [];
         let overtakenPlayerScore = 0;
         for (const inactivePlayer of playersName) {
             if (contextPlayerData.playersDataState[inactivePlayer] && inactivePlayer !== contextPlayerData.playersDataState.activePlayer) {
                 if (isInactiveOvertaken(futurePoints, activePlayerScore, contextPlayerData.playersDataState[inactivePlayer])) {
                     if (contextPlayerData.playersDataState[inactivePlayer].score > overtakenPlayerScore) {
-                        overtakenPlayer = inactivePlayer;
+                        overtakenPlayer.length = 0;
+                        overtakenPlayer.push(inactivePlayer);
                         overtakenPlayerScore = contextPlayerData.playersDataState[inactivePlayer].score;
+                    } else if (contextPlayerData.playersDataState[inactivePlayer].score === overtakenPlayerScore) {
+                        overtakenPlayer.push(inactivePlayer)
                     }
                 }
             }
         }
-        return overtakenPlayer ? overtakenPlayer : null
+        const overtakenPlayerArray = overtakenPlayer.map((overtakenPlayer) => {
+            return {
+                name: overtakenPlayer,
+                overtakenPlayerState: {
+                    score: contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE,
+                    ...updateBoundaryPoints(contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE)
+                }
+            }
+        })
+        return overtakenPlayerArray.length ? overtakenPlayerArray : null
     }
 
     const updatePlayersData = () => {
@@ -57,13 +69,8 @@ export function SaveScore(props: SaveScorePropsType) {
                     score: futurePoints,
                     ...updateBoundaryPoints(futurePoints)
                 },
-                {
-                    name: overtakenPlayer,
-                    overtakenPlayerState: {
-                        score: contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE,
-                        ...updateBoundaryPoints(contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE)
-                    }
-                },
+                overtakenPlayer
+                ,
                 true
             )
             // if (isInactiveOvertaken(futurePoints, activePlayer.score, inActivePlayer)) {

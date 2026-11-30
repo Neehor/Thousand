@@ -19,7 +19,7 @@ export function PlayersDataStore({children}: PropsWithChildren) {
     const [playersDataState, setPlayersDataState] = useState(initPlayersDataState)
 
     function handlePlayersDataState(activePlayerState?: Partial<Player> | undefined,
-                                    overtakenPlayerState?: overtakenPlayerStateType | undefined,
+                                    overtakenPlayerState?: overtakenPlayerStateType[] | undefined,
                                     setActivePlayer?: boolean | undefined) {
         setPlayersDataState((prevState) => {
             const newState = {...prevState}
@@ -33,12 +33,18 @@ export function PlayersDataStore({children}: PropsWithChildren) {
                 }
             }
 
+
             if (overtakenPlayerState) {
-                newState[overtakenPlayerState.name] = {
-                    ...newState[overtakenPlayerState.name],
-                    ...overtakenPlayerState.overtakenPlayerState
+                console.log("overtakenPlayer",overtakenPlayerState)
+                for (let overtakenPlayer of overtakenPlayerState) {
+                    newState[overtakenPlayer.name] = {
+                        ...newState[overtakenPlayer.name],
+                        ...overtakenPlayer.overtakenPlayerState
+                    }
                 }
             }
+
+
 
             // if (inActivePlayerState) {
             //     newState[inActivePlayer] = {

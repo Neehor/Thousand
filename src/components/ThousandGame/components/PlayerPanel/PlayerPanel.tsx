@@ -12,6 +12,7 @@ export function PlayerPanel() {
             {playersName.map(playerName => {
                 if (contextPlayerData.playersDataState[playerName]) {
                     return <PlayerCard
+                        key={playerName}
                         player={contextPlayerData.playersDataState[playerName]}
                         isActive={contextPlayerData.playersDataState.activePlayer === playerName}
                         setPlayersDataState={contextPlayerData.setPlayersDataState}

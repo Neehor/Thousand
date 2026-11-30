@@ -79,11 +79,11 @@ export function DevPanel(props) {
                 </section>
                 <section className={styles.buttonSection}>
                     <button
-                        onClick={() => checkContextPlayer.setPlayersDataState({score: 295, boundaryPoints: 0})}
+                        onClick={() => checkContextPlayer.setPlayersDataState({score: 295, boundaryPoints: 0,countRedZone:0})}
                     > Go to red zone
                     </button>
                     <button
-                        onClick={() => checkContextPlayer.setPlayersDataState({score: 975, boundaryPoints: 0})}
+                        onClick={() => checkContextPlayer.setPlayersDataState({score: 975, boundaryPoints: 0,countRedZone:0})}
                     > Go to end of the game
                     </button>
                 </section>
