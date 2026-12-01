@@ -12,7 +12,7 @@ export type Player = {
     name:string,
     score:number,
     boundaryPoints:number,
-    countRedZone:number
+    countRedZone:number,
 }
 
 export type PlayerKey =

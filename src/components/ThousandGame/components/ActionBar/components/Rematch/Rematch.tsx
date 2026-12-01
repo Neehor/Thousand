@@ -4,14 +4,16 @@ import {initStageDataState} from "../../../InitialGameStore/components/StageData
 import {initPlayersDataState} from "../../../InitialGameStore/components/PlayersDataStore/PlayersDataStore.tsx";
 import {useEffect} from "react";
 import {GameButton} from "../commons/GameButton";
+import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 
 type PassTheTurnPropsType = {
     setStageDataState: (stageData: StageDataStateType) => void;
     contextPlayerData: contextPlayerDataType;
+    contextGameData : GameDataStateType;
 }
 
 export function Rematch(props: PassTheTurnPropsType) {
-    const {setStageDataState, contextPlayerData} = props;
+    const {setStageDataState, contextPlayerData,contextGameData} = props;
     // const activePlayer = contextPlayerData.playersDataState.activePlayer;
     // const inactivePlayer = activePlayer !== 'firstPlayer' ? 'firstPlayer' : 'secondPlayer';
     // const activePlayerState = activePlayer !== 'firstPlayer';
@@ -37,7 +39,7 @@ export function Rematch(props: PassTheTurnPropsType) {
 
     return (
         <GameButton
-            title={'START NEW GAME'}
+            title={contextGameData.language === "en"? 'START NEW GAME' : 'НАЧАТЬ НОВУЮ ИГРУ'}
             onClick={onClickHandler}
         />
     )

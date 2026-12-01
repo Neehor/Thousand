@@ -2,9 +2,12 @@ import {PlayerCard} from "./components/PlayerCard";
 import styles from "./PlayerPanel.module.css";
 import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import {playersName} from "../../constants.ts";
+import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 
 export function PlayerPanel() {
     const contextPlayerData = usePlayersDataStateContext();
+    const gameDataState = useGameDataStateContext();
+
 
     function checkAddPlayer(){
         for (const player in contextPlayerData.playersDataState) {
@@ -28,6 +31,7 @@ export function PlayerPanel() {
                         isActive={contextPlayerData.playersDataState.activePlayer === playerName}
                         setPlayersDataState={contextPlayerData.setPlayersDataState}
                         playerName={playerName}
+                        contextGameData={gameDataState.gameDataState}
                     />
                 }
             })}

@@ -1,14 +1,16 @@
 import styles from "./StagePonts.module.css"
+import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 
 type StagePointsPropsType = {
-    points: number
+    points: number;
+    contextGameData : GameDataStateType;
 }
 export function StagePoints(props:StagePointsPropsType){
-    const {points} = props;
+    const {points,contextGameData} = props;
 
     return (
         <span className={styles.stagePoints}>
-            {points} POINTS
+            {points} {contextGameData.language === "en"? "POINTS" : "ОЧКОВ"}
         </span>
     )
 }

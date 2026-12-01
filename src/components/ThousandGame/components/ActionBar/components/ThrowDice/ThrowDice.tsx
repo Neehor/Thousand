@@ -5,14 +5,16 @@ import type {contextStageDataType, StageState} from "../../../InitialGameStore/c
 import {GameButton} from "../commons/GameButton";
 import {MAX_AVAILABLE_DICE} from "../../../../constants";
 import {useEffect} from "react";
+import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 
 type ThrowDiceType = {
     contextStageData: contextStageDataType,
-    contextPlayerData: contextPlayerDataType
+    contextPlayerData: contextPlayerDataType,
+    contextGameData : GameDataStateType;
 }
 
 type resultType = {
-    newStageState: StageState
+    newStageState: StageState,
     newStagePoints: number
 }
 
@@ -33,7 +35,7 @@ function checkResultTurnFunc(newStagePoints: number, stagePoints: number, score:
 }
 
 export function ThrowDice(props: ThrowDiceType) {
-    const {contextStageData, contextPlayerData} = props;
+    const {contextStageData, contextPlayerData, contextGameData} = props;
     const randomDiceCombination = getCombination(getRandomDice(contextStageData.stageDataState.availableDice));
     const checkResultTurn = checkResultTurnFunc(
         randomDiceCombination.newStagePoints,
@@ -84,7 +86,7 @@ export function ThrowDice(props: ThrowDiceType) {
 
     return (
         <GameButton
-            title={"THROW DICE"}
+            title={contextGameData.language === "en"? "THROW DICE" : "БРОСИТЬ КУБИКИ"}
             onClick={getSetRandomDice}
             style={{
                 visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name.slice(0, -2) !== "Bot" ? "visible" : "hidden"

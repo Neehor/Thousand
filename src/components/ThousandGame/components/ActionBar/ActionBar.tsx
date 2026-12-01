@@ -6,11 +6,12 @@ import {Rematch} from "./components/Rematch";
 import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import {useStageDataStateContext} from "../InitialGameStore/components/StageDataStore";
 import styles from "./ActionBar.module.css";
+import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 
 export function ActionBar() {
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
-
+    const gameDataState = useGameDataStateContext();
 
     return (
         <div className={styles.container}>
@@ -21,6 +22,7 @@ export function ActionBar() {
                             <ThrowDice
                                 contextStageData={stageDataState}
                                 contextPlayerData={playersDataState}
+                                contextGameData={gameDataState.gameDataState}
                             />
                         )
                     case "inGame":
@@ -29,13 +31,18 @@ export function ActionBar() {
                                 <ThrowDice
                                     contextStageData={stageDataState}
                                     contextPlayerData={playersDataState}
+                                    contextGameData={gameDataState.gameDataState}
                                 />
-                                <StagePoints points={stageDataState.stageDataState.stagePoints}/>
+                                <StagePoints
+                                    points={stageDataState.stageDataState.stagePoints}
+                                    contextGameData={gameDataState.gameDataState}
+                                />
                                 <SaveScore
                                     avalibleDiceAmount={stageDataState.stageDataState.availableDice}
                                     points={stageDataState.stageDataState.stagePoints}
                                     setStageDataState={stageDataState.setStageDataState}
                                     contextPlayerData={playersDataState}
+                                    contextGameData={gameDataState.gameDataState}
                                 />
                             </>
                         )
@@ -46,8 +53,12 @@ export function ActionBar() {
                                     points={stageDataState.stageDataState.stagePoints}
                                     setStageDataState={stageDataState.setStageDataState}
                                     contextPlayerData={playersDataState}
+                                    contextGameData={gameDataState.gameDataState}
                                 />
-                                <StagePoints points={stageDataState.stageDataState.stagePoints}/>
+                                <StagePoints
+                                    points={stageDataState.stageDataState.stagePoints}
+                                    contextGameData={gameDataState.gameDataState}
+                                />
                             </div>
                         )
                     case "win":
@@ -55,6 +66,7 @@ export function ActionBar() {
                             <Rematch
                                 setStageDataState={stageDataState.setStageDataState}
                                 contextPlayerData={playersDataState}
+                                contextGameData={gameDataState.gameDataState}
                             />
                         )
                 }

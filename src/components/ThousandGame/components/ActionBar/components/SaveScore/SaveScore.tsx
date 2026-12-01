@@ -9,6 +9,7 @@ import type {Player} from "../../../InitialGameStore/components/PlayersDataStore
 import {updateBoundaryPoints} from "../commons/updateBoundaryPoints";
 import {GameButton} from "../commons/GameButton";
 import {useEffect, useRef} from "react";
+import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 // import {timer} from "../ThrowDice"
 
 
@@ -17,10 +18,11 @@ type SaveScorePropsType = {
     avalibleDiceAmount: number;
     setStageDataState: (stageData: StageDataStateType) => void;
     contextPlayerData: contextPlayerDataType;
+    contextGameData : GameDataStateType;
 }
 
 export function SaveScore(props: SaveScorePropsType) {
-    const {points, setStageDataState, contextPlayerData, avalibleDiceAmount} = props;
+    const {points, setStageDataState, contextPlayerData, avalibleDiceAmount, contextGameData} = props;
     const activePlayer = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer];
     // const inActivePlayer = contextPlayerData.playersDataState.activePlayer !== 'firstPlayer' ? contextPlayerData.playersDataState['firstPlayer'] : contextPlayerData.playersDataState['secondPlayer'];
     const boundaryPointsOfActivePlayer = activePlayer.boundaryPoints;
@@ -150,7 +152,7 @@ export function SaveScore(props: SaveScorePropsType) {
 
     return (
         <GameButton
-            title={"SAVE SCORE"}
+            title={contextGameData.language === "en"? "SAVE SCORE" : "СОХРАНИТЬ СЧЁТ"}
             onClick={onClickHandler}
             disabled={points < boundaryPointsOfActivePlayer}
             style={{

@@ -3,16 +3,18 @@ import styles from "./PlayerCard.module.css";
 import type {Player} from "../../../InitialGameStore/components/PlayersDataStore/types";
 import type {contextPlayerDataType} from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {playersName} from "../../../../constants.ts";
+import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 
 type PlayerCardPropsType = {
     player: Player;
     playerName: string;
     isActive: boolean;
     setPlayersDataState: contextPlayerDataType["setPlayersDataState"];
+    contextGameData : GameDataStateType;
 }
 
 export function PlayerCard(props: PlayerCardPropsType) {
-    const {player, isActive, setPlayersDataState,playerName} = props;
+    const {player, isActive, setPlayersDataState,playerName,contextGameData} = props;
     const [inputValue, setInputValue] = useState(player.name);
 
     const onBlurHandler = () => {
@@ -48,7 +50,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
                 onClick={onClickHandler}
                 style={{visibility: inputValue.slice(0, -2) !== "Bot" ? "visible" : "hidden"}}
             >@  </button>
-            <span>SCORE: {player.score}</span>
+            <span>{contextGameData.language === "en"? "SCORE" : "СЧЁТ"}: {player.score}</span>
         </article>
     )
 }

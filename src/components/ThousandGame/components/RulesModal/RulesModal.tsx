@@ -2,10 +2,12 @@ import {useState} from "react";
 import styles from "./RulesModal.module.css"
 import {Modal} from "./components/Modal";
 import {rules} from "./rules.ts";
+import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 
 type LanguageType = "eu" | "ru";
 
 export function RulesModal() {
+    const gameDataState = useGameDataStateContext();
     const [modal, setModal] = useState(false);
     const [languageRules, setLanguageRules] = useState<LanguageType>("eu");
     const [showFullRules, setShowFullRules] = useState<boolean>(false);
@@ -30,7 +32,8 @@ export function RulesModal() {
 
 
     return (
-        <>
+        <div>
+            <button onClick={() =>gameDataState.setGameDataState({language:gameDataState.gameDataState.language === "en"? "ru" : "en"})} className={styles.imageButton}>{gameDataState.gameDataState.language === "en"? "ru" : "en"} </button>
             <button onClick={() => setModal(true)} className={styles.imageButton}>
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_353_66)">
@@ -82,6 +85,6 @@ export function RulesModal() {
                     </>
                     )}
             </Modal>
-        </>
+        </div>
     )
 }
