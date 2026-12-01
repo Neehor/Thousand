@@ -21,7 +21,7 @@ export function GameBoardVM() {
                     `It was a great game!
                     The ${playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].name} achieved
                     an amazing victory! Do you want a rematch?` : `Отличная игра!
-                       ${playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].name} одержал невероятную победу!
+                      Невероятная победа за игроком ${playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].name}!
                       Хотите сыграть ещё раз?`}
                 </div>
             )}
