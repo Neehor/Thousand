@@ -7,26 +7,32 @@ import {InitialGameStore} from "./components/InitialGameStore";
 import {DevPanel} from "./components/DevPanel";
 import {RulesModal} from "./components/RulesModal";
 import styles from "./ThousandGame.module.css";
-import {useRef} from "react";
+import {useRef, useState} from "react";
 
 export function ThousandGame() {
     const portalDevLog = useRef(null);
+    const [startedDisplay, setStartedDisplay] = useState<boolean>(true);
 
     return (
         <div className={styles.thousand}>
             <InitialGameStore>
-                <div className={styles.topPanel}>
-                    <PlayerPanel/>
-                    <GameLog/>
-                </div>
-                <div className={styles.supportWrapper}>
-                    <div ref={portalDevLog}></div>
-                    <RedZoneBar/>
-                    <RulesModal/>
-                </div>
-                <GameBoardVM/>
-                <ActionBar/>
-                <DevPanel element={portalDevLog}/>
+                {!startedDisplay &&
+                    <>
+                        <div className={styles.topPanel}>
+                            <PlayerPanel/>
+                            <GameLog/>
+                        </div>
+                        <div className={styles.supportWrapper}>
+                            <div ref={portalDevLog}></div>
+                            <RedZoneBar/>
+                            <RulesModal/>
+                        </div>
+                        <GameBoardVM/>
+                        <ActionBar/>
+                        <DevPanel element={portalDevLog}/>
+                    </>
+                }
+                {startedDisplay && <GameBoardVM startGame={setStartedDisplay}/>}
             </InitialGameStore>
         </div>
     )

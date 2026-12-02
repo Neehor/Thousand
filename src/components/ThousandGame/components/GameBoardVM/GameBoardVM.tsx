@@ -2,15 +2,24 @@ import {useStageDataStateContext} from "../InitialGameStore/components/StageData
 import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import styles from "./GameBoardVM.module.css"
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
+import {GameButton} from "../ActionBar/components/commons/GameButton";
+import {PlayerPanel} from "../PlayerPanel";
+import {RulesModal} from "../RulesModal";
 
-export function GameBoardVM() {
+type GameBoardVMProps = {
+    startGame?: () => void;
+}
+
+export function GameBoardVM(props?: GameBoardVMProps) {
+    const {startGame} = props;
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
 
 
     return (
-        <div className={styles.gameDesk}>
+        <div className={startGame? styles.gameDeskStart : styles.gameDesk }>
+            {!startGame && <>
             {stageDataState.stageDataState.stageState === "start" && (
                 <div className={styles.startView}>
                     {gameDataState.gameDataState.language === "en" ? "Thousand Game" : "ТЫСЯЧА"}
@@ -44,6 +53,29 @@ export function GameBoardVM() {
                         }
                     </>
                 )}
+            </>}
+            {startGame && <>
+                <div className={styles.startView}>
+                    {gameDataState.gameDataState.language === "en" ? "Thousand Game" : "ТЫСЯЧА"}
+                </div>
+                <div className={styles.gameDeskMidle }>
+
+                <div>
+                    <PlayerPanel/>
+                </div>
+
+                <div>
+                    <RulesModal/>
+                </div>
+
+                </div>
+                <GameButton
+                    title={gameDataState.gameDataState.language === "en" ? "Start Game" : "Начать игру"}
+                    onClick={() => {
+                        startGame(false)
+                    }}
+                />
+            </>}
         </div>
     )
 }
