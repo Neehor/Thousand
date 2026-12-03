@@ -19,25 +19,27 @@
     background: var(--bg-gameBoard);
     justify-content: center;
     align-items: center;
-    margin-bottom: 12px
+    margin-bottom: 12px;
 }
 
 .gameDeskStart {
-    height: 352px;
+    /*height: 352px;*/
     border: 14px solid var(--border-gameBoard);
     border-radius: 16px;
-    padding: 8px 24px;
+    padding: 20px 40px;
     display: flex;
     gap: 8px 16px;
     background: var(--bg-gameBoard);
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    margin-bottom: 12px;
     flex-direction: column;
 }
 
 .gameDeskMidle {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    min-height: 150px;
+    min-width: 100%;
+    margin-bottom: 24px;
 }

@@ -7,16 +7,41 @@ import {InitialGameStore} from "./components/InitialGameStore";
 import {DevPanel} from "./components/DevPanel";
 import {RulesModal} from "./components/RulesModal";
 import styles from "./ThousandGame.module.css";
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 
 export function ThousandGame() {
     const portalDevLog = useRef(null);
-    const [startedDisplay, setStartedDisplay] = useState<boolean>(true);
+    const [startedDisplay, setStartedDisplay] = useState(364);
+    const [startGame, setStartGame] = useState(false);
+
+    function handleStartedGame() {
+        setStartGame(true);
+    }
+
+    useEffect(() => {
+        if (!startGame || startedDisplay <= 144) return;
+
+        const timer = setTimeout(() => {
+            setStartedDisplay(prevState => prevState - 2);
+        }, 10);
+
+        return () => clearTimeout(timer);
+    }, [startGame, startedDisplay]);
+
+    // const paddingBottom = 16 + ((352 - startedDisplay) / 208) * 49;
+    const paddingBottom =   16 + (364 - startedDisplay) * (58 / 220);
 
     return (
-        <div className={styles.thousand}>
+        <div
+            className={styles.thousand}
+            style={startedDisplay !== 144 ? {
+                display: "flex",
+                justifyContent: "flex-end",
+                paddingBottom: `${paddingBottom}px`
+            } : undefined}
+        >
             <InitialGameStore>
-                {!startedDisplay &&
+                {startedDisplay === 144 &&
                     <>
                         <div className={styles.topPanel}>
                             <PlayerPanel/>
@@ -32,7 +57,7 @@ export function ThousandGame() {
                         <DevPanel element={portalDevLog}/>
                     </>
                 }
-                {startedDisplay && <GameBoardVM startGame={setStartedDisplay}/>}
+                {startedDisplay !== 144 && <GameBoardVM startGame={handleStartedGame} startedDisplay={startedDisplay}/> }
             </InitialGameStore>
         </div>
     )

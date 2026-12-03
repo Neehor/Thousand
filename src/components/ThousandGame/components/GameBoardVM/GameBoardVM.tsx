@@ -8,17 +8,18 @@ import {RulesModal} from "../RulesModal";
 
 type GameBoardVMProps = {
     startGame?: () => void;
+    startedDisplay?: number;
 }
 
 export function GameBoardVM(props?: GameBoardVMProps) {
-    const {startGame} = props;
+    const {startGame,startedDisplay} = props;
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
 
 
     return (
-        <div className={startGame? styles.gameDeskStart : styles.gameDesk }>
+        <div className={startGame? styles.gameDeskStart : styles.gameDesk } style={{height:`${startedDisplay}px`}}>
             {!startGame && <>
             {stageDataState.stageDataState.stageState === "start" && (
                 <div className={styles.startView}>
@@ -58,7 +59,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 <div className={styles.startView}>
                     {gameDataState.gameDataState.language === "en" ? "Thousand Game" : "ТЫСЯЧА"}
                 </div>
-                <div className={styles.gameDeskMidle }>
+                {startedDisplay === 364 && <> <div className={styles.gameDeskMidle }>
 
                 <div>
                     <PlayerPanel/>
@@ -75,6 +76,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                         startGame(false)
                     }}
                 />
+                </>}
             </>}
         </div>
     )
