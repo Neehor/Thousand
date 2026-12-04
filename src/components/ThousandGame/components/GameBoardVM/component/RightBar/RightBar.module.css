@@ -3,6 +3,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1rem;
 }
 
 .language {
@@ -14,6 +15,19 @@
 .language button {
     width: 30px;
     height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid var(--border-system-button);
+    border-radius: 4px;
+    background: transparent;
+    font-size: 18px;
+}
+
+.season {
+    /*width: 30px;*/
+    /*height: 30px;*/
     display: flex;
     justify-content: center;
     align-items: center;

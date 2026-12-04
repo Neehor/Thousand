@@ -69,7 +69,7 @@ export function PlayersDataStore({children}: PropsWithChildren) {
         })
         if (newPlayer) setPlayersDataState(prevState => ({
             ...prevState,
-            [newPlayer]: {name: `player${++id}`, score: 0, boundaryPoints: START_ZONE, countRedZone: 0}
+            [newPlayer]: {name: `player${id+1}`, score: 0, boundaryPoints: START_ZONE, countRedZone: 0}
         }))
     }
 

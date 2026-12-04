@@ -44,7 +44,7 @@ export const rules = {
                 "• Каждая выпавшая <b>5</b>: " + "5 очков"
         }
     },
-    eu: {
+    en: {
         goal: {
             head: "Game Goal",
             text: "To become the first player to score <b>exactly 1000 points</b> using 5 dice and a special combination scoring system. Players take turns rolling the dice, setting aside scoring dice and continuing to roll (when a scoring combination is rolled) until they decide to bank their points or roll a \"bust\" (when no scoring combination is rolled)."

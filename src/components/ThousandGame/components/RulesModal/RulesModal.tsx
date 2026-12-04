@@ -1,15 +1,15 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import styles from "./RulesModal.module.css"
 import {Modal} from "./components/Modal";
 import {rules} from "./rules.ts";
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 
-type LanguageType = "eu" | "ru";
+type LanguageType = "en" | "ru";
 
 export function RulesModal() {
     const gameDataState = useGameDataStateContext();
     const [modal, setModal] = useState(false);
-    const [languageRules, setLanguageRules] = useState<LanguageType>("eu");
+    const [languageRules, setLanguageRules] = useState<LanguageType>("en");
     const [showFullRules, setShowFullRules] = useState<boolean>(false);
 
     const getActionText = (lang:LanguageType, isFullRules:boolean) => {
@@ -21,7 +21,7 @@ export function RulesModal() {
             }
         }
 
-        if(lang === 'eu') {
+        if(lang === 'en') {
             if(isFullRules) {
                 return "Hide"
             } else {
@@ -30,10 +30,14 @@ export function RulesModal() {
         }
     }
 
+    useEffect(() => {
+        setLanguageRules(gameDataState.gameDataState.language)
+    },[gameDataState.gameDataState.language])
+
 
     return (
         <div>
-            <button onClick={() =>gameDataState.setGameDataState({language:gameDataState.gameDataState.language === "en"? "ru" : "en"})} className={styles.imageButton}>{gameDataState.gameDataState.language === "en"? "ru" : "en"} </button>
+            <button onClick={() =>gameDataState.setGameDataState({language:gameDataState.gameDataState.language === "en"? "ru" : "en"})} className={styles.imageButton}>{gameDataState.gameDataState.language === "en"? "en" : "ru"} </button>
             <button onClick={() => setModal(true)} className={styles.imageButton}>
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_353_66)">
@@ -57,7 +61,7 @@ export function RulesModal() {
             <Modal
                 isOpen={modal}
                 onClose={() => setModal(false)}
-                changeLanguage={() => setLanguageRules((prevState) => prevState === "eu" ? "ru" : "eu")}
+                changeLanguage={() => setLanguageRules((prevState) => prevState === "en" ? "ru" : "en")}
                 languageRules={languageRules}
             >
                 <h3>{rules[languageRules].goal.head}</h3>

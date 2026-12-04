@@ -22,11 +22,11 @@ export function Modal(props: ModalPropsType) {
                  onClick={(e) => e.stopPropagation()}
             >
                 <header className={styles.header}>
-                    <h2>{languageRules === "eu" ? "Game Rules" : "Правила Игры"}</h2>
+                    <h2>{languageRules === "en" ? "Game Rules" : "Правила Игры"}</h2>
                     <button className={styles.modalButton}
                             onClick={changeLanguage}
                     >
-                        {languageRules === "eu" ? "ru" : "eu"}
+                        {languageRules === "en" ? "ru" : "en"}
                     </button>
                     <button className={styles.modalButton}
                             onClick={onClose}
