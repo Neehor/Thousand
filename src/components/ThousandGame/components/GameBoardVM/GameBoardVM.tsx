@@ -5,6 +5,7 @@ import {useGameDataStateContext} from "../InitialGameStore/components/GameDataSt
 import {GameButton} from "../ActionBar/components/commons/GameButton";
 import {PlayerPanel} from "../PlayerPanel";
 import {RulesModal} from "../RulesModal";
+import {RightBar} from "./component/RightBar";
 
 type GameBoardVMProps = {
     startGame?: () => void;
@@ -66,7 +67,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 </div>
 
                 <div>
-                    <RulesModal/>
+                    <RightBar/>
                 </div>
 
                 </div>
