@@ -29,7 +29,7 @@ export function ThousandGame() {
     }, [startGame, startedDisplay]);
 
     // const paddingBottom = 16 + ((352 - startedDisplay) / 208) * 49;
-    const paddingBottom =   16 + (364 - startedDisplay) * (58 / 220);
+    const paddingBottom = 16 + (364 - startedDisplay) * (58 / 220);
 
     return (
         <div
@@ -52,12 +52,16 @@ export function ThousandGame() {
                             <RedZoneBar/>
                             <RulesModal/>
                         </div>
-                        <GameBoardVM/>
+                    </>
+                }
+                <GameBoardVM startGame={handleStartedGame} startedDisplay={startedDisplay}/>
+                {startedDisplay === 144 &&
+                    <>
                         <ActionBar/>
                         <DevPanel element={portalDevLog}/>
                     </>
                 }
-                {startedDisplay !== 144 && <GameBoardVM startGame={handleStartedGame} startedDisplay={startedDisplay}/> }
+                {/*{startedDisplay !== 144 && <GameBoardVM startGame={handleStartedGame} startedDisplay={startedDisplay}/> }*/}
             </InitialGameStore>
         </div>
     )

@@ -11,7 +11,7 @@
 
 .gameDesk {
     height: 144px;
-    border: 14px solid var(--border-gameBoard);
+    /*border: 14px solid var(--border-gameBoard);*/
     border-radius: 16px;
     padding: 8px 24px;
     display: flex;
@@ -24,7 +24,7 @@
 
 .gameDeskStart {
     /*height: 352px;*/
-    border: 14px solid var(--border-gameBoard);
+    /*border: 14px solid var(--border-gameBoard);*/
     border-radius: 16px;
     padding: 20px 40px;
     display: flex;
@@ -42,4 +42,36 @@
     min-height: 150px;
     min-width: 100%;
     margin-bottom: 24px;
+}
+
+.none {
+    border: 14px solid var(--border-gameBoard);
+}
+
+.gradient {
+    border: 14px solid transparent;
+
+    background:
+            linear-gradient(var(--bg-gameBoard), var(--bg-gameBoard)) padding-box,
+            linear-gradient(135deg,
+            #ffcc70,
+            #e65c00,
+            #7b241c,
+            #ffcc70
+            ) border-box;
+}
+
+
+.double {
+    border: 14px double #d6a45c;
+}
+
+
+.glow {
+    border: 14px solid #e6a23c;
+
+    box-shadow:
+            0 0 5px #e6a23c,
+            0 0 12px rgba(230, 162, 60, 0.5),
+            inset 0 0 8px rgba(230, 162, 60, 0.2);
 }

@@ -4,24 +4,41 @@ import styles from "./GameBoardVM.module.css"
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 import {GameButton} from "../ActionBar/components/commons/GameButton";
 import {PlayerPanel} from "../PlayerPanel";
-import {RulesModal} from "../RulesModal";
 import {RightBar} from "./component/RightBar";
+import {useState} from "react";
 
 type GameBoardVMProps = {
     startGame?: () => void;
     startedDisplay?: number;
 }
 
+const borders = ["none","gradient","double","glow"];
+
+type BorderType = string;
+
 export function GameBoardVM(props?: GameBoardVMProps) {
     const {startGame,startedDisplay} = props;
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
+    const [activeBorder, setActiveBorder] = useState<BorderType>("none");
+
+    const changeBorder = () => {
+        setActiveBorder(prev => {
+            const currentIndex = borders.indexOf(prev);
+            const nextIndex = (currentIndex + 1) % borders.length;
+
+            return borders[nextIndex];
+        });
+    };
 
 
     return (
-        <div className={startGame? styles.gameDeskStart : styles.gameDesk } style={{height:`${startedDisplay}px`}}>
-            {!startGame && <>
+        <div
+            className={`${startedDisplay !== 144 ? styles.gameDeskStart : styles.gameDesk} ${styles[activeBorder]}`}
+            style={{ height: `${startedDisplay}px` }}
+        >
+            {startedDisplay === 144 && <>
             {stageDataState.stageDataState.stageState === "start" && (
                 <div className={styles.startView}>
                     {gameDataState.gameDataState.language === "en" ? "Thousand Game" : "ТЫСЯЧА"}
@@ -56,7 +73,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                     </>
                 )}
             </>}
-            {startGame && <>
+            {startedDisplay !== 144 && <>
                 <div className={styles.startView}>
                     {gameDataState.gameDataState.language === "en" ? "Thousand Game" : "ТЫСЯЧА"}
                 </div>
@@ -67,7 +84,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 </div>
 
                 <div>
-                    <RightBar/>
+                    <RightBar changeBorder={changeBorder}/>
                 </div>
 
                 </div>
