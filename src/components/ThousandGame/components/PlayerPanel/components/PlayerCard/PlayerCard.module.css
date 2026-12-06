@@ -8,10 +8,11 @@
     gap: 4px;
 }
 
-.active {
-    border: 2px solid #F3811D;
-    background: #FFFFFF;
-}
+/*.active {*/
+/*    border: 2px solid #F3811D;*/
+/*    background: #FFFFFF;*/
+/*}*/
+
 
 input {
     display: flex;

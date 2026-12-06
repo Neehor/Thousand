@@ -21,6 +21,15 @@
     justify-content: space-between;
 }
 
+.topPanel :global(.activePlayer) {
+    border: 2px solid #F3811D;
+    background: #FFFFFF;
+}
+
+.topPanel :global(.activePlayerButton) {
+    visibility: hidden;
+}
+
 @media screen and (max-width: 860px){
     .thousand {
         padding: 16px;

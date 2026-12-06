@@ -34,7 +34,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
 
 
     return (
-        <article className={`${styles.card} ${isActive ? styles.active : ''}`}>
+        <article className={`${styles.card}  ${isActive ? "activePlayer" : ""}`}>
             <input value={inputValue}
                    readOnly={!isActive}
                    maxLength={20}
@@ -46,10 +46,10 @@ export function PlayerCard(props: PlayerCardPropsType) {
                        }
                    }}/>
             <button
-                className={styles.aIButton}
+                className={`${styles.aIButton} ${inputValue.slice(0, -2)  !== "Bot" && !isActive ? "" :"activePlayerButton"}`}
                 onClick={onClickHandler}
-                style={{visibility: inputValue.slice(0, -2) !== "Bot" ? "visible" : "hidden"}}
-            >@  </button>
+                // style={{visibility: inputValue.slice(0, -2)  !== "Bot" && !isActive ? "visible" : "hidden"}}
+            >@</button>
             <span>{contextGameData.language === "en"? "SCORE" : "СЧЁТ"}: {player.score}</span>
         </article>
     )
