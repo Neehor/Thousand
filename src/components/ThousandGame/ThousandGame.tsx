@@ -33,7 +33,7 @@ export function ThousandGame() {
 
     return (
         <div
-            className={styles.thousand}
+            className={`${styles.thousand} ${startedDisplay !== 364? styles.thousandBackground : "" }`}
             style={startedDisplay !== 144 ? {
                 display: "flex",
                 justifyContent: "flex-end",

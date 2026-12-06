@@ -36,7 +36,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
     return (
         <article className={`${styles.card}  ${isActive ? "activePlayer" : ""}`}>
             <input value={inputValue}
-                   readOnly={!isActive}
+                   className={inputValue.slice(0, -2)  !== "Bot" && !isActive ? "inactivePlayer" : ""}
                    maxLength={20}
                    onChange={(e) => setInputValue(e.target.value)}
                    onBlur={onBlurHandler}
