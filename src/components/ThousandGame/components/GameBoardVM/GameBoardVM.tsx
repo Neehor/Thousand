@@ -6,6 +6,8 @@ import {GameButton} from "../ActionBar/components/commons/GameButton";
 import {PlayerPanel} from "../PlayerPanel";
 import {RightBar} from "./component/RightBar";
 import {useState} from "react";
+import {WinDiceVM} from "./component/WinDiceVM";
+import {DiceVM} from "./component/DiceVM";
 
 type GameBoardVMProps = {
     startGame?: () => void;
@@ -57,18 +59,20 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 && (<>
 
                         {stageDataState.stageDataState.droppedDice.map((number, index) => (
-                            <img
-                                src={`dices/bx-dice-${number}.svg`}
-                                key={index + 210}
-                                alt={`Dice ${number}`}
-                            />))
+                            // <img
+                            //     src={`dices/bx-dice-${number}.svg`}
+                            //     key={index + 210}
+                            //     alt={`Dice ${number}`}
+                            // />))
+                            <DiceVM key={index + 210} number={number}/> ))
                         }
                         {stageDataState.stageDataState.gameCombination.map((number, index) => (
-                            <img
-                                src={`dices/bx-dice-${number}-win.svg`}
-                                key={index + 105}
-                                alt={`Dice ${number}`}
-                            />))
+                            // <img
+                            //     src={`dices/bx-dice-${number}-win.svg`}
+                            //     key={index + 105}
+                            //     alt={`Dice ${number}`}
+                            // />))
+                            <WinDiceVM key={index + 105} number={number} color={playersDataState.playersDataState.activePlayer}/> ))
                         }
                     </>
                 )}

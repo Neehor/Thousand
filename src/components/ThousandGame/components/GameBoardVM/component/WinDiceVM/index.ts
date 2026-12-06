@@ -1,0 +1,1 @@
+export {WinDiceVM} from './WinDiceVM';

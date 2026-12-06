@@ -1,0 +1,1 @@
+export {DiceVM} from './DiceVM.tsx';
