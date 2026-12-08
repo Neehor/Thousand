@@ -20,23 +20,6 @@
     margin: 8px 0 2px 0;
 }
 
-.topPanel {
-    display: flex;
-    justify-content: space-between;
-}
-
-.topPanel :global(.activePlayer) {
-    border: 2px solid #F3811D;
-    background: #FFFFFF;
-}
-
-.topPanel :global(.activePlayerButton) {
-    visibility: hidden;
-}
-
-.topPanel :global(.inactivePlayer) {
-    pointer-events: none;
-}
 
 
 @media screen and (max-width: 860px){

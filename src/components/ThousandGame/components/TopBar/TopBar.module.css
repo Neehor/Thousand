@@ -1,0 +1,17 @@
+.topPanel {
+    display: flex;
+    justify-content: space-between;
+}
+
+.topPanel :global(.activePlayer) {
+    border: 2px solid var(--active-player-color, #F3811D);
+    background: #FFFFFF;
+}
+
+.topPanel :global(.activePlayerButton) {
+    visibility: hidden;
+}
+
+.topPanel :global(.inactivePlayer) {
+    pointer-events: none;
+}

@@ -1,0 +1,8 @@
+.colorSquare {
+    width: 20px;
+    height: 20px;
+    /*border: none;*/
+    border-radius: 3px;
+    cursor: pointer;
+    border: 2px solid var(--inactive-game-color);
+}

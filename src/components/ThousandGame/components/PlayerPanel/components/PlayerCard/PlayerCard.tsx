@@ -18,7 +18,10 @@ export function PlayerCard(props: PlayerCardPropsType) {
     const [inputValue, setInputValue] = useState(player.name);
 
     const onBlurHandler = () => {
-        if (!isActive) return;
+        if (!isActive) {
+            setPlayersDataState(undefined,[{name:playerName,overtakenPlayerState:{name:inputValue}}])
+            return;
+        }
         if (inputValue) {
             setPlayersDataState({name: inputValue})
         } else {

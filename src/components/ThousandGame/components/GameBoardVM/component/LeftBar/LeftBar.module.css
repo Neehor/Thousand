@@ -1,0 +1,14 @@
+.leftBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.colorBar {
+    display: flex;
+    gap: 20px;
+    align-self: flex-start;
+    flex-direction: column;
+    margin: 7px;
+}

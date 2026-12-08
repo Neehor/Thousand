@@ -3,11 +3,12 @@ import {usePlayersDataStateContext} from "../InitialGameStore/components/Players
 import styles from "./GameBoardVM.module.css"
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 import {GameButton} from "../ActionBar/components/commons/GameButton";
-import {PlayerPanel} from "../PlayerPanel";
+// import {PlayerPanel} from "../PlayerPanel";
 import {RightBar} from "./component/RightBar";
 import {useState} from "react";
 import {WinDiceVM} from "./component/WinDiceVM";
 import {DiceVM} from "./component/DiceVM";
+import {LeftBar} from "./component/LeftBar";
 
 type GameBoardVMProps = {
     startGame?: () => void;
@@ -72,7 +73,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                             //     key={index + 105}
                             //     alt={`Dice ${number}`}
                             // />))
-                            <WinDiceVM key={index + 105} number={number} color={playersDataState.playersDataState.activePlayer}/> ))
+                            <WinDiceVM key={index + 105} number={number} color={playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].color}/> ))
                         }
                     </>
                 )}
@@ -84,7 +85,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 {startedDisplay === 364 && <> <div className={styles.gameDeskMidle }>
 
                 <div>
-                    <PlayerPanel/>
+                    <LeftBar contextPlayerData={playersDataState}/>
                 </div>
 
                 <div>

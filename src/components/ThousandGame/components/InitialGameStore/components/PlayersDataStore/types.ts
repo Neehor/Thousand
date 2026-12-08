@@ -13,7 +13,17 @@ export type Player = {
     score:number,
     boundaryPoints:number,
     countRedZone:number,
+    color:PlayerColor,
 }
+
+export type PlayerColor =
+    | "#F3811D"
+    | "#9146C8"
+    | "#4CAF50"
+    | "#E65B91"
+    | "#3185D5"
+    | "#20A89E";
+
 
 export type PlayerKey =
     | "firstPlayer"

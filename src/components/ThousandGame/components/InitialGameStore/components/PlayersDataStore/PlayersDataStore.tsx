@@ -5,13 +5,13 @@ import type {
     Player,
     overtakenPlayerStateType
 } from "./types.ts";
-import {playersName, START_ZONE} from "../../../../constants.ts";
+import {colorDice, playersName, START_ZONE} from "../../../../constants.ts";
 
 /* init players context*/
 export const PlayersDataStateContext = createContext<contextPlayerDataType | null>(null);
 export const initPlayersDataState: Partial<PlayersDataStateType> = {
-    firstPlayer: {name: "player1", score: 0, boundaryPoints: START_ZONE, countRedZone: 0},
-    secondPlayer: {name: "player2", score: 0, boundaryPoints: START_ZONE, countRedZone: 0},
+    firstPlayer: {name: "player1", score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[0]},
+    secondPlayer: {name: "player2", score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[1]},
     activePlayer: "firstPlayer"
 }
 
@@ -69,7 +69,7 @@ export function PlayersDataStore({children}: PropsWithChildren) {
         })
         if (newPlayer) setPlayersDataState(prevState => ({
             ...prevState,
-            [newPlayer]: {name: `player${id+1}`, score: 0, boundaryPoints: START_ZONE, countRedZone: 0}
+            [newPlayer]: {name: `player${id+1}`, score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[id]},
         }))
     }
 
