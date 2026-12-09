@@ -30,7 +30,6 @@ export function ThousandGame() {
         return () => clearTimeout(timer);
     }, [startGame, startedDisplay]);
 
-    // const paddingBottom = 16 + ((352 - startedDisplay) / 208) * 49;
     const paddingBottom = 16 + (364 - startedDisplay) * (58 / 220);
 
     return (

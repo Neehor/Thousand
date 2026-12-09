@@ -10,6 +10,7 @@ export function RightBar(props: rightBarPropsType) {
     const {changeBorder} = props;
     const gameDataState = useGameDataStateContext();
     const [season, setSeason] = useState<seasonType>("all");
+    const [tonDark, setTonDark] = useState(true)
 
     const changeSeason = () => {
         setSeason(prev => {
@@ -18,10 +19,14 @@ export function RightBar(props: rightBarPropsType) {
         });
     };
 
-    useEffect(() => {
+    useEffect(() => {if(tonDark){
         document.documentElement.style.backgroundImage =
             `url("${import.meta.env.BASE_URL}${season}.webp")`;
-    }, [season]);
+    } else {
+        document.documentElement.style.backgroundImage =
+            `url("${import.meta.env.BASE_URL}./light/${season}.webp")`;
+    }
+    }, [season,tonDark]);
 
 
     return (
@@ -45,6 +50,9 @@ export function RightBar(props: rightBarPropsType) {
             </button>
             <button onClick={changeBorder} className={style.season}>
                 {gameDataState.gameDataState.language === "en" ? "Game Board" : "Выбор вида"}
+            </button>
+            <button onClick={()=> setTonDark(prevState => !prevState)} className={style.season}>
+                {gameDataState.gameDataState.language === "en" ? "Theme" : "Тема"}
             </button>
         </section>
     )
