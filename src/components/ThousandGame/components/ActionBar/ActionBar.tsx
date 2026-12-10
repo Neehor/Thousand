@@ -21,7 +21,6 @@ export function ActionBar() {
                         return (
                             <ThrowDice
                                 contextStageData={stageDataState}
-                                contextPlayerData={playersDataState}
                                 contextGameData={gameDataState.gameDataState}
                             />
                         )
@@ -30,7 +29,6 @@ export function ActionBar() {
                             <>
                                 <ThrowDice
                                     contextStageData={stageDataState}
-                                    contextPlayerData={playersDataState}
                                     contextGameData={gameDataState.gameDataState}
                                 />
                                 <StagePoints

@@ -1,3 +1,7 @@
+export type PartialPlayersDataStateType =
+    Omit<Partial<PlayersDataStateType>, "activePlayer"> & {
+    activePlayer: PlayerKey;
+};
 
 export type PlayersDataStateType = {
     firstPlayer:Player,
@@ -39,7 +43,7 @@ export type overtakenPlayerStateType = {
 }
 
 export type contextPlayerDataType = {
-    playersDataState: Partial<PlayersDataStateType>,
+    playersDataState: PartialPlayersDataStateType,
     setPlayersDataState: (activePlayerState?: Partial<Player>,
                           inActivePlayerState?: Partial<Player>,
                           setActivePlayer?: boolean | undefined) => void,

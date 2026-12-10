@@ -1,15 +1,14 @@
 import {getCombination} from "./utils/getCombination.ts";
 import {getRandomDice} from "./utils/getRandomDice.ts";
-import type {contextPlayerDataType} from "../../../InitialGameStore/components/PlayersDataStore/types.ts";
 import type {contextStageDataType, StageState} from "../../../InitialGameStore/components/StageDataStore/types.ts";
 import {GameButton} from "../commons/GameButton";
 import {MAX_AVAILABLE_DICE} from "../../../../constants";
 import {useEffect} from "react";
 import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
+import {useActivePlayer} from "../../../../hook/useActivePlayer.ts";
 
 type ThrowDiceType = {
     contextStageData: contextStageDataType,
-    contextPlayerData: contextPlayerDataType,
     contextGameData : GameDataStateType;
 }
 
@@ -35,12 +34,13 @@ function checkResultTurnFunc(newStagePoints: number, stagePoints: number, score:
 }
 
 export function ThrowDice(props: ThrowDiceType) {
-    const {contextStageData, contextPlayerData, contextGameData} = props;
+    const {contextStageData, contextGameData} = props;
     const randomDiceCombination = getCombination(getRandomDice(contextStageData.stageDataState.availableDice));
+    const activePlayer = useActivePlayer();
     const checkResultTurn = checkResultTurnFunc(
         randomDiceCombination.newStagePoints,
         contextStageData.stageDataState.stagePoints,
-        contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].score
+        activePlayer.score
     )
 
     const getAvailableDice = (prevAvailableDice: number, gameCombinationLength: number) => {
@@ -74,7 +74,7 @@ export function ThrowDice(props: ThrowDiceType) {
 
     useEffect(() => {
         let timer: ReturnType<typeof setTimeout> | undefined;
-        if (contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name.slice(0, -2) === "Bot") {
+        if (activePlayer.name.slice(0, -2) === "Bot") {
             timer = setTimeout(getSetRandomDice, 2500);
         }
 
@@ -89,7 +89,7 @@ export function ThrowDice(props: ThrowDiceType) {
             title={contextGameData.language === "en"? "THROW DICE" : "БРОСИТЬ КУБИКИ"}
             onClick={getSetRandomDice}
             style={{
-                visibility: contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
+                visibility: activePlayer.name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
             }}
         />
     )

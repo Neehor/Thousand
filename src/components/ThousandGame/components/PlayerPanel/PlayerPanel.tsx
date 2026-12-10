@@ -9,9 +9,10 @@ export function PlayerPanel() {
     const gameDataState = useGameDataStateContext();
 
 
+
     function checkAddPlayer(){
         for (const player in contextPlayerData.playersDataState) {
-            if (contextPlayerData.playersDataState[player].score !== undefined) {
+            if (player && contextPlayerData.playersDataState[player].score !== undefined) {
                 if(contextPlayerData.playersDataState[player].score !== 0) {
                     return false;
                 }

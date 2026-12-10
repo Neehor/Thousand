@@ -3,13 +3,13 @@ import type {
     contextPlayerDataType,
     PlayersDataStateType,
     Player,
-    overtakenPlayerStateType
+    overtakenPlayerStateType, PartialPlayersDataStateType
 } from "./types.ts";
 import {colorDice, playersName, START_ZONE} from "../../../../constants.ts";
 
 /* init players context*/
 export const PlayersDataStateContext = createContext<contextPlayerDataType | null>(null);
-export const initPlayersDataState: Partial<PlayersDataStateType> = {
+export const initPlayersDataState: PartialPlayersDataStateType = {
     firstPlayer: {name: "player1", score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[0]},
     secondPlayer: {name: "player2", score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[1]},
     activePlayer: "firstPlayer"
@@ -24,6 +24,7 @@ export function PlayersDataStore({children}: PropsWithChildren) {
         setPlayersDataState((prevState) => {
             const newState = {...prevState}
             // const inActivePlayer = (prevState.activePlayer === "firstPlayer") ? "secondPlayer" : "firstPlayer";
+
             const activePlayer = prevState.activePlayer
 
             if (activePlayerState) {

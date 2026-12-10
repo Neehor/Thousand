@@ -4,7 +4,8 @@ import styles from "./RedZoneBar.module.css"
 
 export function RedZoneBar() {
     const contextPlayerData = usePlayersDataStateContext();
-    const countRedZone = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer].countRedZone;
+    const countRedZone = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer]?.countRedZone;
+    if (!countRedZone) return null;
 
     return (
         <div className={styles.redZoneBar}>

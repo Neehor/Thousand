@@ -9,6 +9,7 @@ import {useState} from "react";
 import {WinDiceVM} from "./component/WinDiceVM";
 import {DiceVM} from "./component/DiceVM";
 import {LeftBar} from "./component/LeftBar";
+import {useActivePlayer} from "../../hook/useActivePlayer.ts";
 
 type GameBoardVMProps = {
     startGame?: () => void;
@@ -20,11 +21,12 @@ const borders = ["none","gradient","double","glow"];
 type BorderType = string;
 
 export function GameBoardVM(props?: GameBoardVMProps) {
-    const {startGame,startedDisplay} = props;
+    const {startGame,startedDisplay} = props ?? {};
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
     const [activeBorder, setActiveBorder] = useState<BorderType>("none");
+    const activePlayer = useActivePlayer();
 
     const changeBorder = () => {
         setActiveBorder(prev => {
@@ -50,9 +52,9 @@ export function GameBoardVM(props?: GameBoardVMProps) {
             {stageDataState.stageDataState.stageState === "win" && (
                 <div>{gameDataState.gameDataState.language === "en" ?
                     `It was a great game!
-                    The ${playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].name} achieved
+                    The ${activePlayer.name} achieved
                     an amazing victory! Do you want a rematch?` : `Отличная игра!
-                      Невероятная победа за игроком ${playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].name}!
+                      Невероятная победа за игроком ${activePlayer.name}!
                       Хотите сыграть ещё раз?`}
                 </div>
             )}
@@ -73,7 +75,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                             //     key={index + 105}
                             //     alt={`Dice ${number}`}
                             // />))
-                            <WinDiceVM key={index + 105} number={number} color={playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].color}/> ))
+                            <WinDiceVM key={index + 105} number={number} color={activePlayer.color}/> ))
                         }
                     </>
                 )}
@@ -96,7 +98,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 <GameButton
                     title={gameDataState.gameDataState.language === "en" ? "Start Game" : "Начать игру"}
                     onClick={() => {
-                        startGame(false)
+                       if(startGame) startGame();
                     }}
                 />
                 </>}

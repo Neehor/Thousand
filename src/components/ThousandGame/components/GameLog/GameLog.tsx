@@ -5,6 +5,7 @@ import styles from "./GameLog.module.css"
 import {playersName} from "../../constants.ts";
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 
+
 const gameLogs: string[] = []
 
 export function GameLog() {

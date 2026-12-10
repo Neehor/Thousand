@@ -1,9 +1,9 @@
 // import {colorDice, playersName} from "../../../../constants.ts";
-import type {PlayerKey} from "../../../InitialGameStore/components/PlayersDataStore/types.ts";
+import type {PlayerColor} from "../../../InitialGameStore/components/PlayersDataStore/types.ts";
 
 type WinDiceVMPropsType = {
     number: number,
-    color: PlayerKey,
+    color: PlayerColor,
 };
 
 export function WinDiceVM(props: WinDiceVMPropsType) {
