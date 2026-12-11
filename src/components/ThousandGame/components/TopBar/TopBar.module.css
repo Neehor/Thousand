@@ -15,3 +15,7 @@
 .topPanel :global(.inactivePlayer) {
     pointer-events: none;
 }
+
+.topPanel :global(.inactivePlayerDark) {
+    color: var(--bg-gameBoard);
+}

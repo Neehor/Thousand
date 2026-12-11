@@ -39,7 +39,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
     return (
         <article className={`${styles.card}  ${isActive ? "activePlayer" : ""}`}>
             <input value={inputValue}
-                   className={inputValue.slice(0, -2)  !== "Bot" && !isActive ? "inactivePlayer" : ""}
+                   className={`${inputValue.slice(0, -2)  !== "Bot" && !isActive ? "inactivePlayer" : ""} ${contextGameData.darkTheme && !isActive ? "inactivePlayerDark" :""}`}
                    maxLength={20}
                    onChange={(e) => setInputValue(e.target.value)}
                    onBlur={onBlurHandler}
@@ -48,21 +48,15 @@ export function PlayerCard(props: PlayerCardPropsType) {
                            e.currentTarget.blur()
                        }
                    }}
-                   style={contextGameData.darkTheme && !isActive ? {
-                       color: "var(--bg-gameBoard)"
-                   } : undefined}
             />
             <button
-                className={`${styles.aIButton} ${inputValue.slice(0, -2)  !== "Bot" && !isActive ? "" :"activePlayerButton"}`}
+                className={`${styles.aIButton} ${inputValue.slice(0, -2)  !== "Bot" && !isActive ? "" :"activePlayerButton"} ${contextGameData.darkTheme && !isActive ? "inactivePlayerDark" :""}`}
                 onClick={onClickHandler}
                 // style={{visibility: inputValue.slice(0, -2)  !== "Bot" && !isActive ? "visible" : "hidden"}}
-                style={contextGameData.darkTheme && !isActive ? {
-                    color: "var(--bg-gameBoard)"
-                } : undefined}
             >@</button>
-            <span style={contextGameData.darkTheme && !isActive ? {
-                color: "var(--bg-gameBoard)"
-            } : undefined}>{contextGameData.language === "en"? "SCORE" : "СЧЁТ"}: {player.score}</span>
+            <span className={contextGameData.darkTheme && !isActive ? "inactivePlayerDark" :""}>
+                {contextGameData.language === "en"? "SCORE" : "СЧЁТ"}: {player.score}
+            </span>
         </article>
     )
 }
