@@ -15,6 +15,11 @@ export function ThousandGame() {
     const portalDevLog = useRef(null);
     const [startedDisplay, setStartedDisplay] = useState(364);
     const [startGame, setStartGame] = useState(false);
+    const [darkTheme, setDarkTheme] = useState(true);
+
+    function handleDarkTheme() {
+        setDarkTheme(prevState => !prevState);
+    }
 
     function handleStartedGame() {
         setStartGame(true);
@@ -34,7 +39,7 @@ export function ThousandGame() {
 
     return (
         <div
-            className={`${styles.thousand} ${startedDisplay !== 364? styles.thousandBackground : "" }`}
+            className={`${styles.thousand} ${startedDisplay !== 364 && !darkTheme? styles.thousandBackground : "" }`}
             style={startedDisplay !== 144 ? {
                 display: "flex",
                 justifyContent: "flex-end",
@@ -52,7 +57,7 @@ export function ThousandGame() {
                         </div>
                     </>
                 }
-                <GameBoardVM startGame={handleStartedGame} startedDisplay={startedDisplay}/>
+                <GameBoardVM startGame={handleStartedGame} darkTheme={darkTheme} setDarkTheme={handleDarkTheme} startedDisplay={startedDisplay}/>
                 {startedDisplay === 144 &&
                     <>
                         <ActionBar/>

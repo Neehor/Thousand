@@ -1,8 +1,9 @@
 export type GameDataStateType = {
     language : "en" | "ru";
+    darkTheme: boolean;
 }
 
 export type contextGameDataType = {
     gameDataState: GameDataStateType;
-    setGameDataState: (newState: GameDataStateType) => void;
+    setGameDataState: (newState: Partial<GameDataStateType>) => void;
 }

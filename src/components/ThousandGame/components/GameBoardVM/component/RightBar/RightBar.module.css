@@ -1,9 +1,9 @@
 .containerRightBar {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
 }
 
 .language {
@@ -13,7 +13,7 @@
 }
 
 .language button {
-    width: 30px;
+    width: 50%;
     height: 30px;
     display: flex;
     justify-content: center;
@@ -28,6 +28,8 @@
 .season {
     /*width: 30px;*/
     /*height: 30px;*/
+    width: 100%;
+    min-height: 35px;
     display: flex;
     justify-content: center;
     align-items: center;

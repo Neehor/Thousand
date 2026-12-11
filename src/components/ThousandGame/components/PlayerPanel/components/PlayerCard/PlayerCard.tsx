@@ -47,13 +47,22 @@ export function PlayerCard(props: PlayerCardPropsType) {
                        if (e.key === "Enter") {
                            e.currentTarget.blur()
                        }
-                   }}/>
+                   }}
+                   style={contextGameData.darkTheme && !isActive ? {
+                       color: "var(--bg-gameBoard)"
+                   } : undefined}
+            />
             <button
                 className={`${styles.aIButton} ${inputValue.slice(0, -2)  !== "Bot" && !isActive ? "" :"activePlayerButton"}`}
                 onClick={onClickHandler}
                 // style={{visibility: inputValue.slice(0, -2)  !== "Bot" && !isActive ? "visible" : "hidden"}}
+                style={contextGameData.darkTheme && !isActive ? {
+                    color: "var(--bg-gameBoard)"
+                } : undefined}
             >@</button>
-            <span>{contextGameData.language === "en"? "SCORE" : "СЧЁТ"}: {player.score}</span>
+            <span style={contextGameData.darkTheme && !isActive ? {
+                color: "var(--bg-gameBoard)"
+            } : undefined}>{contextGameData.language === "en"? "SCORE" : "СЧЁТ"}: {player.score}</span>
         </article>
     )
 }

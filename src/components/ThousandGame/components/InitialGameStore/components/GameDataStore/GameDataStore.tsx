@@ -5,6 +5,7 @@ import type {contextGameDataType, GameDataStateType} from "./types.ts";
 export const GameDataStateContext = createContext<contextGameDataType | null>(null)
 export const initGameDataState: GameDataStateType = {
     language: "en",
+    darkTheme:true
 }
 
 export function GameDataStore({children}:PropsWithChildren) {

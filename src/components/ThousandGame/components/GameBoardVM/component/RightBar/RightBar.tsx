@@ -4,10 +4,14 @@ import {useEffect, useState} from "react";
 
 const seasons = ["all", "winter", "spring", "summer", "autumn"];
 type seasonType = string;
-type rightBarPropsType = { changeBorder: () => void };
+type rightBarPropsType = {
+    changeBorder: () => void;
+    darkTheme: boolean;
+    setDarkTheme: () => void;
+};
 
 export function RightBar(props: rightBarPropsType) {
-    const {changeBorder} = props;
+    const {changeBorder,darkTheme,setDarkTheme} = props;
     const gameDataState = useGameDataStateContext();
     const [season, setSeason] = useState<seasonType>("all");
     const [tonDark, setTonDark] = useState(true)
@@ -45,14 +49,22 @@ export function RightBar(props: rightBarPropsType) {
                         } : undefined}>ru
                 </button>
             </article>
+            <button onClick={()=> {setTonDark(prevState => !prevState);
+                setDarkTheme();
+                gameDataState.setGameDataState({darkTheme:!darkTheme})
+            }} className={style.season}
+                    style={darkTheme ? {
+                        background: "var(--shadow-color)",
+                        color: "var(--button-text-color)"
+                    } : undefined}
+            >
+                {gameDataState.gameDataState.language === "en" ? "Theme" : "Тема"}
+            </button>
             <button onClick={changeSeason} className={style.season}>
                 {gameDataState.gameDataState.language === "en" ? "Change season" : "Сменить сезон"}
             </button>
             <button onClick={changeBorder} className={style.season}>
                 {gameDataState.gameDataState.language === "en" ? "Game Board" : "Выбор вида"}
-            </button>
-            <button onClick={()=> setTonDark(prevState => !prevState)} className={style.season}>
-                {gameDataState.gameDataState.language === "en" ? "Theme" : "Тема"}
             </button>
         </section>
     )

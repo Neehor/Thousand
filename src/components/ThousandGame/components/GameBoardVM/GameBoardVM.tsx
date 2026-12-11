@@ -12,16 +12,18 @@ import {LeftBar} from "./component/LeftBar";
 import {useActivePlayer} from "../../hook/useActivePlayer.ts";
 
 type GameBoardVMProps = {
-    startGame?: () => void;
-    startedDisplay?: number;
+    startGame: () => void;
+    startedDisplay: number;
+    darkTheme: boolean;
+    setDarkTheme: () => void;
 }
 
 const borders = ["none","gradient","double","glow"];
 
 type BorderType = string;
 
-export function GameBoardVM(props?: GameBoardVMProps) {
-    const {startGame,startedDisplay} = props ?? {};
+export function GameBoardVM(props: GameBoardVMProps) {
+    const {startGame,startedDisplay,darkTheme,setDarkTheme} = props;
     const stageDataState = useStageDataStateContext();
     const playersDataState = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
@@ -91,7 +93,7 @@ export function GameBoardVM(props?: GameBoardVMProps) {
                 </div>
 
                 <div>
-                    <RightBar changeBorder={changeBorder}/>
+                    <RightBar changeBorder={changeBorder} setDarkTheme={setDarkTheme} darkTheme={darkTheme}/>
                 </div>
 
                 </div>

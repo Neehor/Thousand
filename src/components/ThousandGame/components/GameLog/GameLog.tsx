@@ -1,24 +1,27 @@
 import {useEffect, useState} from "react";
-import type {PlayersDataStateType} from "../InitialGameStore/components/PlayersDataStore/types.ts";
+import type {
+    PartialPlayersDataStateType, PlayerKey
+} from "../InitialGameStore/components/PlayersDataStore/types.ts";
 import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import styles from "./GameLog.module.css"
 import {playersName} from "../../constants.ts";
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
 
 
+
 const gameLogs: string[] = []
+
 
 export function GameLog() {
     const checkContextPlayer = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
-    const [previousTurnInfo, setPreviousTurnInfo] = useState<Partial<PlayersDataStateType>>(checkContextPlayer.playersDataState);
+    const [previousTurnInfo, setPreviousTurnInfo] = useState<PartialPlayersDataStateType>(checkContextPlayer.playersDataState);
 
     useEffect(() => {
-
         const checkedPlayer = previousTurnInfo.activePlayer
-        const anotherPlayers = [];
+        const anotherPlayers:PlayerKey[] = [];
         for (const namePlayer of playersName) {
-            if (checkContextPlayer.playersDataState[namePlayer]) {
+            if (checkContextPlayer.playersDataState[namePlayer] && previousTurnInfo[namePlayer]) {
                 if (namePlayer !== checkedPlayer && checkContextPlayer.playersDataState[namePlayer].score !== 0) {
                     if (checkContextPlayer.playersDataState[namePlayer].score !== previousTurnInfo[namePlayer].score) {
                         anotherPlayers.push(namePlayer);
@@ -29,6 +32,8 @@ export function GameLog() {
 
         const lastTurnCP = checkContextPlayer.playersDataState[checkedPlayer];
         const previousTurnCP = previousTurnInfo[checkedPlayer];
+
+        if (!lastTurnCP || !previousTurnCP) return;
 
         // if (anotherPlayer) anotherPlayer = checkContextPlayer.playersDataState.activePlayer;
         // const lastTurnCP = checkContextPlayer.playersDataState[checkedPlayer];
@@ -54,8 +59,6 @@ export function GameLog() {
         }
 
         // 2. The player was overtaking
-
-
         if (previousTurnCP.score > lastTurnCP.score) {
             gameLogs.push(gameDataState.gameDataState.language === "en"?`${previousTurnCP.name} fell by 50 points`:`${previousTurnCP.name} потерял 50 очков`)
         }
@@ -91,8 +94,10 @@ export function GameLog() {
             gameLogs.push(gameDataState.gameDataState.language === "en"?`Start new game!`:`Начата новая игра!`)
         }
 
+        /* check the scores of overtaken players, if any */
         if (anotherPlayers.length) {
             for (const anotherPlayer of anotherPlayers) {
+                if (!checkContextPlayer.playersDataState[anotherPlayer] || !previousTurnInfo[anotherPlayer]) return;
                 const lastTurnAP = checkContextPlayer.playersDataState[anotherPlayer];
                 const previousTurnAP = previousTurnInfo[anotherPlayer];
 
@@ -100,10 +105,12 @@ export function GameLog() {
                     gameLogs.push(gameDataState.gameDataState.language === "en"?`${previousTurnAP.name} was overtaken by ${previousTurnCP.name}`:`${previousTurnAP.name} был обогнан игроком ${previousTurnCP.name}`);
                 }
 
+                // The player was overtaking
                 if (previousTurnAP.score > lastTurnAP.score) {
                     gameLogs.push(gameDataState.gameDataState.language === "en"?`${previousTurnAP.name} fell by 50 points`:`${previousTurnAP.name} потерял 50 очков`)
                 }
 
+                /* messages about red zones */
                 if (previousTurnAP.countRedZone !== lastTurnAP.countRedZone) {
                     if (lastTurnAP.countRedZone === 0) {
                         gameLogs.push(gameDataState.gameDataState.language === "en"?`${previousTurnAP.name} left the Red Zone`:`${previousTurnAP.name} покинул красную зону`);
@@ -114,6 +121,7 @@ export function GameLog() {
                     }
                 }
 
+                /* re-entered in red zone */
                 if (
                     previousTurnAP.boundaryPoints > 0 &&
                     lastTurnAP.boundaryPoints > 0 &&
@@ -211,10 +219,14 @@ export function GameLog() {
 
     return (
         <div className={styles.gameLog}>
-            <h2 className={styles.title}>{gameDataState.gameDataState.language === "en"? "Game Log" : "ИСТОРИЯ ИГРЫ"}</h2>
+            <h2 className={styles.title} style={gameDataState.gameDataState.darkTheme ? {
+                color: "var(--bg-gameBoard)"
+            } : undefined}>{gameDataState.gameDataState.language === "en"? "Game Log" : "ИСТОРИЯ ИГРЫ"}</h2>
             <div className={styles.containerLog}>
                 <ul className={styles.list}>
-                    {gameLogs.map((log, index) => (<li key={index}>{log}</li>))}
+                    {gameLogs.map((log, index) => (<li key={index} style={gameDataState.gameDataState.darkTheme ? {
+                        color: "var(--bg-gameBoard)"
+                    } : undefined}>{log}</li>))}
                 </ul>
             </div>
         </div>
