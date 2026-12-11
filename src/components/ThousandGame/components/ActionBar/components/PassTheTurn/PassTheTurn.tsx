@@ -7,8 +7,9 @@ import {SCORE_DEDUCTION_VALUE} from "../../../../constants.ts";
 import {updateBoundaryPoints} from "../commons/updateBoundaryPoints.ts";
 import {GameButton} from "../commons/GameButton";
 import {useEffect, useRef} from "react";
-import {useGameDataStateContext} from "../../../InitialGameStore/components/GameDataStore";
+// import {useGameDataStateContext} from "../../../InitialGameStore/components/GameDataStore";
 import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
+import {useActivePlayer} from "../../../../hook/useActivePlayer.ts";
 
 type PassTheTurnPropsType = {
     points: number;
@@ -36,7 +37,7 @@ function checkEndScore(playerData: Player, points: number) {
 
 export function PassTheTurn(props: PassTheTurnPropsType) {
     const {points, setStageDataState, contextPlayerData,contextGameData} = props;
-    const activePlayerData = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer]
+    const activePlayerData = useActivePlayer()
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const onClickHandler = () => {

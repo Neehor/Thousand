@@ -38,14 +38,14 @@ export type PlayerKey =
     | "sixthPlayer";
 
 export type overtakenPlayerStateType = {
-    name: PlayerKey,
+    namePlayer: PlayerKey,
     overtakenPlayerState:Partial<Player>
 }
 
 export type contextPlayerDataType = {
     playersDataState: PartialPlayersDataStateType,
-    setPlayersDataState: (activePlayerState?: Partial<Player>,
-                          inActivePlayerState?: Partial<Player>,
+    setPlayersDataState: (activePlayerState?: Partial<Player> | undefined,
+                          inActivePlayerState?: overtakenPlayerStateType[] | undefined,
                           setActivePlayer?: boolean | undefined) => void,
     addPlayerToPlayersDataState: () => void,
     rematchButtonPlayersDataState: () => void,

@@ -1,13 +1,13 @@
 import {useState} from "react";
 import styles from "./PlayerCard.module.css";
-import type {Player} from "../../../InitialGameStore/components/PlayersDataStore/types";
+import type {Player, PlayerKey} from "../../../InitialGameStore/components/PlayersDataStore/types";
 import type {contextPlayerDataType} from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {playersName} from "../../../../constants.ts";
 import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 
 type PlayerCardPropsType = {
     player: Player;
-    playerName: string;
+    playerName: PlayerKey;
     isActive: boolean;
     setPlayersDataState: contextPlayerDataType["setPlayersDataState"];
     contextGameData : GameDataStateType;
@@ -19,7 +19,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
 
     const onBlurHandler = () => {
         if (!isActive) {
-            setPlayersDataState(undefined,[{name:playerName,overtakenPlayerState:{name:inputValue}}])
+            setPlayersDataState(undefined,[{namePlayer:playerName,overtakenPlayerState:{name:inputValue}}])
             return;
         }
         if (inputValue) {
@@ -32,7 +32,7 @@ export function PlayerCard(props: PlayerCardPropsType) {
     function onClickHandler() {
         const botName = "Bot-" + (playersName.findIndex(playersName => playersName === playerName) + 1);
         setInputValue(botName)
-        setPlayersDataState(undefined,[{name:playerName,overtakenPlayerState:{name:botName}}])
+        setPlayersDataState(undefined,[{namePlayer:playerName,overtakenPlayerState:{name:botName}}])
     }
 
 

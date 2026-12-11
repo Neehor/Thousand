@@ -36,7 +36,7 @@ export function ActionBar() {
                                     contextGameData={gameDataState.gameDataState}
                                 />
                                 <SaveScore
-                                    avalibleDiceAmount={stageDataState.stageDataState.availableDice}
+                                    availableDiceAmount={stageDataState.stageDataState.availableDice}
                                     points={stageDataState.stageDataState.stagePoints}
                                     setStageDataState={stageDataState.setStageDataState}
                                     contextPlayerData={playersDataState}

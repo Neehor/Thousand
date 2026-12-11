@@ -1,6 +1,6 @@
 import type {StageDataStateType} from "../../../InitialGameStore/components/StageDataStore/types";
 import type {
-    contextPlayerDataType,
+    contextPlayerDataType, overtakenPlayerStateType, PartialPlayersDataStateType, PlayerKey,
     // PlayersDataStateType
 } from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {playersName, SCORE_DEDUCTION_VALUE} from "../../../../constants";
@@ -10,20 +10,21 @@ import {updateBoundaryPoints} from "../commons/updateBoundaryPoints";
 import {GameButton} from "../commons/GameButton";
 import {useEffect, useRef} from "react";
 import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
+import {useActivePlayer} from "../../../../hook/useActivePlayer.ts";
 // import {timer} from "../ThrowDice"
 
 
 type SaveScorePropsType = {
     points: number;
-    avalibleDiceAmount: number;
+    availableDiceAmount: number;
     setStageDataState: (stageData: StageDataStateType) => void;
     contextPlayerData: contextPlayerDataType;
     contextGameData : GameDataStateType;
 }
 
 export function SaveScore(props: SaveScorePropsType) {
-    const {points, setStageDataState, contextPlayerData, avalibleDiceAmount, contextGameData} = props;
-    const activePlayer = contextPlayerData.playersDataState[contextPlayerData.playersDataState.activePlayer];
+    const {points, setStageDataState, contextPlayerData, availableDiceAmount, contextGameData} = props;
+    const activePlayer = useActivePlayer();
     // const inActivePlayer = contextPlayerData.playersDataState.activePlayer !== 'firstPlayer' ? contextPlayerData.playersDataState['firstPlayer'] : contextPlayerData.playersDataState['secondPlayer'];
     const boundaryPointsOfActivePlayer = activePlayer.boundaryPoints;
     const futurePoints = points + activePlayer.score;
@@ -36,7 +37,7 @@ export function SaveScore(props: SaveScorePropsType) {
     }
 
     const getOvertakenPlayer = (futurePoints: number, activePlayerScore: number, contextPlayerData: contextPlayerDataType) => {
-        const overtakenPlayer = [];
+        const overtakenPlayer:PlayerKey[] = [];
         let overtakenPlayerScore = 0;
         for (const inactivePlayer of playersName) {
             if (contextPlayerData.playersDataState[inactivePlayer] && inactivePlayer !== contextPlayerData.playersDataState.activePlayer) {
@@ -51,30 +52,30 @@ export function SaveScore(props: SaveScorePropsType) {
                 }
             }
         }
-        const overtakenPlayerArray = overtakenPlayer.map((overtakenPlayer) => {
+
+        if (overtakenPlayer.length > 0) {
+        const overtakenPlayerArray:overtakenPlayerStateType[] = overtakenPlayer.map((overtakenPlayer) => {
+            // if(!contextPlayerData.playersDataState[overtakenPlayer]) return;
             return {
-                name: overtakenPlayer,
+                namePlayer: overtakenPlayer,
                 overtakenPlayerState: {
                     score: contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE,
                     ...updateBoundaryPoints(contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE)
                 }
             }
         })
-        return overtakenPlayerArray.length ? overtakenPlayerArray : null
+            console.log("overtakenPlayerArray", overtakenPlayerArray);
+            return overtakenPlayerArray;
+        }
     }
 
     const updatePlayersData = () => {
         let overtakenPlayer = getOvertakenPlayer(futurePoints, activePlayer.score, contextPlayerData)
         if (overtakenPlayer) {
-            contextPlayerData.setPlayersDataState(
-                {
-                    score: futurePoints,
-                    ...updateBoundaryPoints(futurePoints)
-                },
-                overtakenPlayer
-                ,
-                true
-            )
+            contextPlayerData.setPlayersDataState({
+                score: futurePoints,
+                ...updateBoundaryPoints(futurePoints)
+            }, overtakenPlayer, true)
             // if (isInactiveOvertaken(futurePoints, activePlayer.score, inActivePlayer)) {
             //     contextPlayerData.setPlayersDataState(
             //         {
@@ -88,14 +89,10 @@ export function SaveScore(props: SaveScorePropsType) {
             //         true
             //     )
         } else {
-            contextPlayerData.setPlayersDataState(
-                {
-                    score: futurePoints,
-                    ...updateBoundaryPoints(futurePoints)
-                },
-                undefined,
-                true
-            )
+            contextPlayerData.setPlayersDataState({
+                score: futurePoints,
+                ...updateBoundaryPoints(futurePoints)
+            }, undefined, true)
         }
     }
 
@@ -121,8 +118,8 @@ export function SaveScore(props: SaveScorePropsType) {
                 else limit = 100 - 10;
             }
             if (futureBoundaryPoints.boundaryPoints) limit = limit + (futureBoundaryPoints.boundaryPoints - 50);
-            if (avalibleDiceAmount !== 0) {
-                limit = limit - (15 * (5 - avalibleDiceAmount))
+            if (availableDiceAmount !== 0) {
+                limit = limit - (15 * (5 - availableDiceAmount))
             } else {
                 limit = limit + 30;
             }

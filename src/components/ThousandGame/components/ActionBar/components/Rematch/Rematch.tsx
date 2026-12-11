@@ -1,7 +1,7 @@
 import type {StageDataStateType} from "../../../InitialGameStore/components/StageDataStore/types.ts";
 import type {contextPlayerDataType} from "../../../InitialGameStore/components/PlayersDataStore/types.ts";
 import {initStageDataState} from "../../../InitialGameStore/components/StageDataStore/StageDataStore.tsx";
-import {initPlayersDataState} from "../../../InitialGameStore/components/PlayersDataStore/PlayersDataStore.tsx";
+// import {initPlayersDataState} from "../../../InitialGameStore/components/PlayersDataStore/PlayersDataStore.tsx";
 import {useEffect} from "react";
 import {GameButton} from "../commons/GameButton";
 import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
@@ -33,7 +33,7 @@ export function Rematch(props: PassTheTurnPropsType) {
     }
 
     useEffect(() => {
-        contextPlayerData.setPlayersDataState({score:1000})
+        contextPlayerData.setPlayersDataState({score: 1000})
     },[])
 
 

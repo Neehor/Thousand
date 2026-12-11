@@ -39,7 +39,7 @@ export function ThousandGame() {
 
     return (
         <div
-            className={`${styles.thousand} ${startedDisplay !== 364 && !darkTheme? styles.thousandBackground : "" }`}
+            className={`${styles.thousand} ${startedDisplay !== 364 ?  !darkTheme? styles.thousandBackground : styles.thousandBackgroundDark : "" }`}
             style={startedDisplay !== 144 ? {
                 display: "flex",
                 justifyContent: "flex-end",

@@ -36,10 +36,10 @@ export function PlayersDataStore({children}: PropsWithChildren) {
 
 
             if (overtakenPlayerState) {
-                for (let overtakenPlayer of overtakenPlayerState) {
-                    newState[overtakenPlayer.name] = {
-                        ...newState[overtakenPlayer.name],
-                        ...overtakenPlayer.overtakenPlayerState
+                for (let overtaken of overtakenPlayerState) {
+                    newState[overtaken.namePlayer] = {
+                        ...newState[overtaken.namePlayer],
+                        ...overtaken.overtakenPlayerState
                     }
                 }
             }

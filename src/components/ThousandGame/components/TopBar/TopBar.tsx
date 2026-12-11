@@ -1,14 +1,14 @@
 import {PlayerPanel} from "../PlayerPanel";
 import {GameLog} from "../GameLog";
-import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import styles from "./TopBar.module.css"
+import {useActivePlayer} from "../../hook/useActivePlayer.ts";
 
 export function TopBar() {
-    const playersDataState = usePlayersDataStateContext();
+    const activePlayer = useActivePlayer();
 
     return (
         <div className={styles.topPanel} style={{
-            "--active-player-color": playersDataState.playersDataState[playersDataState.playersDataState.activePlayer].color
+            "--active-player-color": activePlayer.color
         } as React.CSSProperties}>
             <PlayerPanel/>
             <GameLog/>

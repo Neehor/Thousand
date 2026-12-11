@@ -13,7 +13,7 @@ export function PlayerColorVM(props: PlayerColorVMProps) {
 
     function changePlayerColor() {
         const colorId = colorDice.findIndex(diceColor => diceColor === color);
-        changeColor(undefined,[{name:namePlayer,overtakenPlayerState:{color:colorDice[(colorId+1) % colorDice.length]}}]);
+        changeColor(undefined,[{namePlayer:namePlayer,overtakenPlayerState:{color:colorDice[(colorId+1) % colorDice.length]}}]);
     }
 
     return (

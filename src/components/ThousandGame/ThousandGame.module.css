@@ -12,6 +12,12 @@
     background: var(--bg-game);
 }
 
+.thousandBackgroundDark {
+    /*background: #2e251f;*/
+    /*background: #342419*/
+    background: #472f1f
+}
+
 .supportWrapper {
     display: flex;
     justify-content:space-between;
