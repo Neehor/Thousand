@@ -1,16 +1,24 @@
-export type PartialPlayersDataStateType =
-    Omit<Partial<PlayersDataStateType>, "activePlayer"> & {
-    activePlayer: PlayerKey;
-};
+// export type PartialPlayersDataStateType =
+//     Omit<Partial<PlayersDataStateType>, "activePlayer"> & {
+//     activePlayer: PlayerKey;
+// };
+
+// export type PlayersDataStateType = {
+//     firstPlayer:Player,
+//     secondPlayer:Player,
+//     thirdPlayer?:Player,
+//     fourthPlayer?:Player,
+//     fifthPlayer?:Player,
+//     sixthPlayer?:Player,
+//     activePlayer:PlayerKey}
 
 export type PlayersDataStateType = {
-    firstPlayer:Player,
-    secondPlayer:Player,
-    thirdPlayer?:Player,
-    fourthPlayer?:Player,
-    fifthPlayer?:Player,
-    sixthPlayer?:Player,
-    activePlayer:PlayerKey}
+    [K in PlayerKey]?: Player;
+} & {
+    firstPlayer: Player;
+    secondPlayer: Player;
+    activePlayer: PlayerKey;
+};
 
 export type Player = {
     name:string,
@@ -42,11 +50,15 @@ export type overtakenPlayerStateType = {
     overtakenPlayerState:Partial<Player>
 }
 
+export type SetPlayersDataStateType = (
+    activePlayerState?: Partial<Player>,
+    inActivePlayerState?: overtakenPlayerStateType[],
+    setActivePlayer?: boolean
+) => void;
+
 export type contextPlayerDataType = {
-    playersDataState: PartialPlayersDataStateType,
-    setPlayersDataState: (activePlayerState?: Partial<Player> | undefined,
-                          inActivePlayerState?: overtakenPlayerStateType[] | undefined,
-                          setActivePlayer?: boolean | undefined) => void,
+    playersDataState: PlayersDataStateType,
+    setPlayersDataState: SetPlayersDataStateType
     addPlayerToPlayersDataState: () => void,
     rematchButtonPlayersDataState: () => void,
 }

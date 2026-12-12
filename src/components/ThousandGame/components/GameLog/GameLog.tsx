@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import type {
-    PartialPlayersDataStateType, PlayerKey
+    PlayerKey, PlayersDataStateType
 } from "../InitialGameStore/components/PlayersDataStore/types.ts";
 import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import styles from "./GameLog.module.css"
@@ -14,7 +14,7 @@ const gameLogs: string[] = []
 export function GameLog() {
     const checkContextPlayer = usePlayersDataStateContext();
     const gameDataState = useGameDataStateContext();
-    const [previousTurnInfo, setPreviousTurnInfo] = useState<PartialPlayersDataStateType>(checkContextPlayer.playersDataState);
+    const [previousTurnInfo, setPreviousTurnInfo] = useState<PlayersDataStateType>(checkContextPlayer.playersDataState);
 
     useEffect(() => {
         const checkedPlayer = previousTurnInfo.activePlayer

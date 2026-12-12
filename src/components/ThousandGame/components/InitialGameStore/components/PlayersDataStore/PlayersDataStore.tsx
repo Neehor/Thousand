@@ -3,13 +3,13 @@ import type {
     contextPlayerDataType,
     PlayersDataStateType,
     Player,
-    overtakenPlayerStateType, PartialPlayersDataStateType
+    overtakenPlayerStateType
 } from "./types.ts";
 import {colorDice, playersName, START_ZONE} from "../../../../constants.ts";
 
 /* init players context*/
 export const PlayersDataStateContext = createContext<contextPlayerDataType | null>(null);
-export const initPlayersDataState: PartialPlayersDataStateType = {
+export const initPlayersDataState: PlayersDataStateType = {
     firstPlayer: {name: "player1", score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[0]},
     secondPlayer: {name: "player2", score: 0, boundaryPoints: START_ZONE, countRedZone: 0,color:colorDice[1]},
     activePlayer: "firstPlayer"
@@ -28,19 +28,26 @@ export function PlayersDataStore({children}: PropsWithChildren) {
             const activePlayer = prevState.activePlayer
 
             if (activePlayerState) {
-                newState[activePlayer] = {
-                    ...newState[activePlayer],
-                    ...activePlayerState
+                const player = newState[activePlayer];
+
+                if (player) {
+                    newState[activePlayer] = {
+                        ...player,
+                        ...activePlayerState
+                    };
                 }
             }
 
 
             if (overtakenPlayerState) {
                 for (let overtaken of overtakenPlayerState) {
+                    const player = newState[overtaken.namePlayer];
+
+                    if (!player) continue;
                     newState[overtaken.namePlayer] = {
-                        ...newState[overtaken.namePlayer],
+                        ...player,
                         ...overtaken.overtakenPlayerState
-                    }
+                    };
                 }
             }
 
@@ -75,13 +82,19 @@ export function PlayersDataStore({children}: PropsWithChildren) {
     }
 
     function rematchButtonPlayersDataState(){
-        setPlayersDataState((prevState:Partial<PlayersDataStateType>) => {
+        setPlayersDataState((prevState) => {
             const newState = {...prevState}
             newState.activePlayer = "firstPlayer"
             const restartPlayer = initPlayersDataState.firstPlayer
             for (const playerName of playersName){
-                if(prevState[playerName]){
-                    newState[playerName] = {...restartPlayer,name:newState[playerName].name}
+                const player = prevState[playerName];
+
+                if (player) {
+                    newState[playerName] = {
+                        ...restartPlayer,
+                        name: player.name,
+                        color: player.color
+                    };
                 }
             }
             return newState

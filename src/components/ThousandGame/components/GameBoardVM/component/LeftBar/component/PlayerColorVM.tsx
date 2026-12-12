@@ -1,11 +1,13 @@
-import type {PlayerColor} from "../../../../InitialGameStore/components/PlayersDataStore/types.ts";
+import type {
+    PlayerColor, PlayerKey, SetPlayersDataStateType
+} from "../../../../InitialGameStore/components/PlayersDataStore/types.ts";
 import {colorDice} from "../../../../../constants.ts";
 import styles from "./PlayerColorVM.module.css"
 
 type PlayerColorVMProps = {
-    namePlayer: string;
+    namePlayer: PlayerKey;
     color:PlayerColor,
-    changeColor: ()=>void,
+    changeColor: SetPlayersDataStateType,
 }
 
 export function PlayerColorVM(props: PlayerColorVMProps) {

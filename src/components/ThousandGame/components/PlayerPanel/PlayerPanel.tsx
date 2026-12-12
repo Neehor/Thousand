@@ -10,8 +10,8 @@ export function PlayerPanel() {
 
 
     function checkAddPlayer(){
-        for (const player in contextPlayerData.playersDataState) {
-            if (contextPlayerData.playersDataState[player].score !== undefined) {
+        for (const player of playersName) {
+            if (contextPlayerData.playersDataState[player]) {
                 if(contextPlayerData.playersDataState[player].score !== 0) {
                     return false;
                 }

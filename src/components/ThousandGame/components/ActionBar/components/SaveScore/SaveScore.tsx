@@ -1,6 +1,6 @@
 import type {StageDataStateType} from "../../../InitialGameStore/components/StageDataStore/types";
 import type {
-    contextPlayerDataType, overtakenPlayerStateType, PartialPlayersDataStateType, PlayerKey,
+    contextPlayerDataType, overtakenPlayerStateType,  PlayerKey,
     // PlayersDataStateType
 } from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {playersName, SCORE_DEDUCTION_VALUE} from "../../../../constants";
@@ -54,18 +54,21 @@ export function SaveScore(props: SaveScorePropsType) {
         }
 
         if (overtakenPlayer.length > 0) {
-        const overtakenPlayerArray:overtakenPlayerStateType[] = overtakenPlayer.map((overtakenPlayer) => {
+        const overtakenPlayerArray:overtakenPlayerStateType[] = overtakenPlayer.flatMap((overtakenPlayer) => {
             // if(!contextPlayerData.playersDataState[overtakenPlayer]) return;
+            const player = contextPlayerData.playersDataState[overtakenPlayer];
+            if (!player) return [];
+            const newScore = player.score - SCORE_DEDUCTION_VALUE;
+
             return {
                 namePlayer: overtakenPlayer,
                 overtakenPlayerState: {
-                    score: contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE,
-                    ...updateBoundaryPoints(contextPlayerData.playersDataState[overtakenPlayer].score - SCORE_DEDUCTION_VALUE)
+                    score: newScore,
+                    ...updateBoundaryPoints(newScore)
                 }
             }
         })
-            console.log("overtakenPlayerArray", overtakenPlayerArray);
-            return overtakenPlayerArray;
+            return overtakenPlayerArray.length ? overtakenPlayerArray : undefined;
         }
     }
 
