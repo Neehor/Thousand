@@ -64,7 +64,7 @@ export function ActionBar() {
                             <Rematch
                                 setStageDataState={stageDataState.setStageDataState}
                                 contextPlayerData={playersDataState}
-                                contextGameData={gameDataState.gameDataState}
+                                contextGameData={gameDataState}
                             />
                         )
                 }

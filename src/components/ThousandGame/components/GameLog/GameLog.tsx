@@ -29,6 +29,10 @@ export function GameLog() {
             }
         }
 
+        if (checkedPlayer === "firstPlayer") {
+            gameDataState.setGameDataState({turnNumber:gameDataState.gameDataState.turnNumber + 1});
+        }
+
         const lastTurnCP = checkContextPlayer.playersDataState[checkedPlayer];
         const previousTurnCP = previousTurnInfo[checkedPlayer];
 

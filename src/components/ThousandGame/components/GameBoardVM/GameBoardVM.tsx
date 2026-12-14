@@ -53,9 +53,9 @@ export function GameBoardVM(props: GameBoardVMProps) {
             )}
             {stageDataState.stageDataState.stageState === "win" && (
                 <div>{gameDataState.gameDataState.language === "en" ?
-                    `It was a great game!
+                    `It was a great game that ended in ${gameDataState.gameDataState.turnNumber} turns!
                     The ${activePlayer.name} achieved
-                    an amazing victory! Do you want a rematch?` : `Отличная игра!
+                    an amazing victory! Do you want a rematch?` : `Это была отличная игра, завершившаяся за ${gameDataState.gameDataState.turnNumber} ходов!
                       Невероятная победа за игроком ${activePlayer.name}!
                       Хотите сыграть ещё раз?`}
                 </div>
