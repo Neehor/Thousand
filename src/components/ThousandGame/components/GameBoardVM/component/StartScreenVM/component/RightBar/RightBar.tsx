@@ -1,9 +1,9 @@
 import style from "./RightBar.module.css"
-import {useGameDataStateContext} from "../../../InitialGameStore/components/GameDataStore";
 import {useEffect, useState} from "react";
+import {useGameDataStateContext} from "../../../../../InitialGameStore/components/GameDataStore";
 
-const seasons = ["all", "winter", "spring", "summer", "autumn"];
-type seasonType = string;
+const seasons:seasonType[] = ["all", "winter", "spring", "summer", "autumn"];
+type seasonType = "all"| "winter"| "spring"|"summer"|"autumn";
 type rightBarPropsType = {
     changeBorder: () => void;
     darkTheme: boolean;

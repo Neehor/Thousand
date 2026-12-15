@@ -64,7 +64,6 @@ export function ThousandGame() {
                         <DevPanel element={portalDevLog}/>
                     </>
                 }
-                {/*{startedDisplay !== 144 && <GameBoardVM startGame={handleStartedGame} startedDisplay={startedDisplay}/> }*/}
             </InitialGameStore>
         </div>
     )

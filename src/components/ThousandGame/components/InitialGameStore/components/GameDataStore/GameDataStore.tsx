@@ -6,7 +6,7 @@ export const GameDataStateContext = createContext<contextGameDataType | null>(nu
 export const initGameDataState: GameDataStateType = {
     language: "en",
     darkTheme:true,
-    turnNumber:0
+    turnNumber:-1
 }
 
 export function GameDataStore({children}:PropsWithChildren) {

@@ -2,14 +2,11 @@ import {useStageDataStateContext} from "../InitialGameStore/components/StageData
 import {usePlayersDataStateContext} from "../InitialGameStore/components/PlayersDataStore";
 import styles from "./GameBoardVM.module.css"
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
-import {GameButton} from "../ActionBar/components/commons/GameButton";
-// import {PlayerPanel} from "../PlayerPanel";
-import {RightBar} from "./component/RightBar";
 import {useState} from "react";
 import {WinDiceVM} from "./component/WinDiceVM";
 import {DiceVM} from "./component/DiceVM";
-import {LeftBar} from "./component/LeftBar";
 import {useActivePlayer} from "../../hook/useActivePlayer.ts";
+import {StartScreenVM} from "./component/StartScreenVM";
 
 type GameBoardVMProps = {
     startGame: () => void;
@@ -18,9 +15,8 @@ type GameBoardVMProps = {
     setDarkTheme: () => void;
 }
 
-const borders = ["none","gradient","double","glow"];
-
-type BorderType = string;
+const borders:BorderType[] = ["none","gradient","double","glow"];
+type BorderType = "none"|"gradient"|"double"|"glow";
 
 export function GameBoardVM(props: GameBoardVMProps) {
     const {startGame,startedDisplay,darkTheme,setDarkTheme} = props;
@@ -53,9 +49,9 @@ export function GameBoardVM(props: GameBoardVMProps) {
             )}
             {stageDataState.stageDataState.stageState === "win" && (
                 <div>{gameDataState.gameDataState.language === "en" ?
-                    `It was a great game that ended in ${gameDataState.gameDataState.turnNumber} turns!
+                    `It was a great game that ended in ${playersDataState.playersDataState.activePlayer === "firstPlayer"? gameDataState.gameDataState.turnNumber + 1:gameDataState.gameDataState.turnNumber} turns!
                     The ${activePlayer.name} achieved
-                    an amazing victory! Do you want a rematch?` : `Это была отличная игра, завершившаяся за ${gameDataState.gameDataState.turnNumber} ходов!
+                    an amazing victory! Do you want a rematch?` : `Это была отличная игра, завершившаяся за ${playersDataState.playersDataState.activePlayer === "firstPlayer"? gameDataState.gameDataState.turnNumber + 1:gameDataState.gameDataState.turnNumber} ходов!
                       Невероятная победа за игроком ${activePlayer.name}!
                       Хотите сыграть ещё раз?`}
                 </div>
@@ -86,24 +82,14 @@ export function GameBoardVM(props: GameBoardVMProps) {
                 <div className={styles.startView}>
                     {gameDataState.gameDataState.language === "en" ? "Thousand Game" : "ТЫСЯЧА"}
                 </div>
-                {startedDisplay === 364 && <> <div className={styles.gameDeskMidle }>
-
-                <div>
-                    <LeftBar contextPlayerData={playersDataState}/>
-                </div>
-
-                <div>
-                    <RightBar changeBorder={changeBorder} setDarkTheme={setDarkTheme} darkTheme={darkTheme}/>
-                </div>
-
-                </div>
-                <GameButton
-                    title={gameDataState.gameDataState.language === "en" ? "Start Game" : "Начать игру"}
-                    onClick={() => {
-                       if(startGame) startGame();
-                    }}
-                />
-                </>}
+                {startedDisplay === 364 &&
+                    <StartScreenVM playersDataState={playersDataState}
+                                   changeBorder={changeBorder}
+                                   setDarkTheme={setDarkTheme}
+                                   darkTheme={darkTheme}
+                                   gameDataState={gameDataState}
+                                   startGame={startGame}
+                    />}
             </>}
         </div>
     )

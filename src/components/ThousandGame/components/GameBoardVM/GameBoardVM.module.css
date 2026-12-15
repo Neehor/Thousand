@@ -35,15 +35,6 @@
     flex-direction: column;
 }
 
-.gameDeskMidle {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 150px;
-    min-width: 100%;
-    margin-bottom: 24px;
-}
-
 .none {
     border: 14px solid var(--border-gameBoard);
 }

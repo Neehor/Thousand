@@ -1,10 +1,8 @@
-import type {
-    contextPlayerDataType,
-} from "../../../InitialGameStore/components/PlayersDataStore/types.ts";
 import {PlayerColorVM} from "./component";
-import {playersName} from "../../../../constants.ts";
-import {PlayerPanel} from "../../../PlayerPanel";
 import styles from "./LeftBar.module.css"
+import type {contextPlayerDataType} from "../../../../../InitialGameStore/components/PlayersDataStore/types.ts";
+import {playersName} from "../../../../../../constants.ts";
+import {PlayerPanel} from "../../../../../PlayerPanel";
 
 type LeftBarProps = {
     contextPlayerData: contextPlayerDataType;

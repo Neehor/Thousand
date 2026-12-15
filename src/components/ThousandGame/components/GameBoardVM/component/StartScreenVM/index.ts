@@ -1,0 +1,1 @@
+export {StartScreenVM} from './StartScreenVM'
