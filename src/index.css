@@ -31,14 +31,8 @@
     -ms-user-select: none;
 }
 
-/*html {*/
-/*    background-image: url("../public/all.webp");*/
-/*    background-repeat: no-repeat;*/
-/*    background-size: cover;*/
-/*}*/
-
 html {
-    background-image: url("../public/all.webp");
+    background-image: url("bg.jpg");
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-position: center;

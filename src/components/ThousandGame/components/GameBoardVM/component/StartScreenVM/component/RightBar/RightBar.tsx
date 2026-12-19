@@ -23,14 +23,14 @@ export function RightBar(props: rightBarPropsType) {
         });
     };
 
-    useEffect(() => {if(tonDark){
-        document.documentElement.style.backgroundImage =
-            `url("${import.meta.env.BASE_URL}${season}.webp")`;
-    } else {
-        document.documentElement.style.backgroundImage =
-            `url("${import.meta.env.BASE_URL}./light/${season}.webp")`;
-    }
-    }, [season,tonDark]);
+    // useEffect(() => {if(tonDark){
+    //     document.documentElement.style.backgroundImage =
+    //         `url("${import.meta.env.BASE_URL}${season}.webp")`;
+    // } else {
+    //     document.documentElement.style.backgroundImage =
+    //         `url("${import.meta.env.BASE_URL}./light/${season}.webp")`;
+    // }
+    // }, [season,tonDark]);
 
 
     return (
