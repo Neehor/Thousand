@@ -1,5 +1,13 @@
 @import 'modern-normalize/modern-normalize.css';
 
+@font-face {
+    font-family: 'Itim Cyrillic';
+    src: url('./assets/fonts/itim-cyrillic/itimcyrillic.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
 :root {
     font-family: Itim, system-ui, Avenir, Helvetica, Arial, sans-serif;
     font-weight: 400;
@@ -22,6 +30,14 @@
     --field-bg-color: white;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    --letter-spacing-main: -0.08em;
+    --letter-spacing-secondary: -0.02em;
+}
+
+:root:lang(ru) {
+    font-family: Itim Cyrillic, sans-serif;
+    --letter-spacing-main: -0.02em;
+    --letter-spacing-secondary: 0em;
 }
 
 *:not(input) {

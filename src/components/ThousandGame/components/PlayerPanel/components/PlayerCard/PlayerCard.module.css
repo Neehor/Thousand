@@ -19,7 +19,7 @@ input {
     align-items: center;
     width: 97px;
     height: 17px;
-    letter-spacing: -0.08em;
+    letter-spacing: var(--letter-spacing-main);
     text-transform: uppercase;
     color: #000000;
     border: none;
@@ -32,7 +32,7 @@ span {
     display: flex;
     align-items: center;
     line-height: 100%;
-    letter-spacing: -0.08em;
+    letter-spacing: var(--letter-spacing-main);
     text-transform: uppercase;
     white-space: nowrap;
 }

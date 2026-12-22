@@ -10,9 +10,11 @@ export const initGameDataState: GameDataStateType = {
 }
 
 export function GameDataStore({children}:PropsWithChildren) {
-    const [gameDataState, setGameDataState] = useState(initGameDataState)
+    const [gameDataState, setGameDataState] = useState(initGameDataState);
 
     function handleSetGameDataState(newState:Partial<GameDataStateType>) {
+        if(newState.language)  document.documentElement.lang = newState.language;
+
         setGameDataState((prevState) => {
             return {...prevState, ...newState}
         });

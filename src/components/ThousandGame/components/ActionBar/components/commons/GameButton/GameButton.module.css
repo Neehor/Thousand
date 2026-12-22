@@ -8,7 +8,7 @@
     cursor: pointer;
     text-decoration: none;
     line-height: 100%;
-    letter-spacing: -0.06em;
+    letter-spacing: var(--letter-spacing-secondary);
 }
 
 .gameButton:disabled {

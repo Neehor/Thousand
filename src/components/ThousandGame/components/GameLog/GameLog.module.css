@@ -15,7 +15,7 @@
     justify-content: center;
     font-size: 18px;
     line-height: 1.22;
-    letter-spacing: -0.08em;
+    letter-spacing: var(--letter-spacing-main);
     text-align: center;
     text-transform: uppercase;
 }

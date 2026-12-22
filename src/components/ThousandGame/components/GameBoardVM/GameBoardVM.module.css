@@ -4,7 +4,7 @@
     align-items: center;
     font-size: 68px;
     line-height: 100%;
-    letter-spacing: -0.08em;
+    letter-spacing: var(--letter-spacing-main);
     text-transform: uppercase;
     color: var(--inactive-game-color);
 }
