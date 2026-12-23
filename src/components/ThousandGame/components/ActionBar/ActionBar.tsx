@@ -7,6 +7,7 @@ import {usePlayersDataStateContext} from "../InitialGameStore/components/Players
 import {useStageDataStateContext} from "../InitialGameStore/components/StageDataStore";
 import styles from "./ActionBar.module.css";
 import {useGameDataStateContext} from "../InitialGameStore/components/GameDataStore";
+import {CodeCheck} from "./components/NE/commons/CodeCheck";
 
 export function ActionBar() {
     const stageDataState = useStageDataStateContext();
@@ -65,6 +66,13 @@ export function ActionBar() {
                                 setStageDataState={stageDataState.setStageDataState}
                                 contextPlayerData={playersDataState}
                                 contextGameData={gameDataState}
+                            />
+                        )
+                    case "NE":
+                        return (
+                            <CodeCheck
+                                contextStageData={stageDataState}
+                                contextGameData={gameDataState.gameDataState}
                             />
                         )
                 }

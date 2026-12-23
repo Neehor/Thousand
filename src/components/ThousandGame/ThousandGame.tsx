@@ -9,6 +9,7 @@ import {RulesModal} from "./components/RulesModal";
 import styles from "./ThousandGame.module.css";
 import {useEffect, useRef, useState} from "react";
 import {TopBar} from "./components/TopBar";
+import {NE} from "./components/ActionBar/components/NE";
 
 
 export function ThousandGame() {
@@ -16,6 +17,7 @@ export function ThousandGame() {
     const [startedDisplay, setStartedDisplay] = useState(364);
     const [startGame, setStartGame] = useState(false);
     const [darkTheme, setDarkTheme] = useState(true);
+    const [openGift, setOpenGift] = useState(true);
 
     function handleDarkTheme() {
         setDarkTheme(prevState => !prevState);
@@ -23,6 +25,10 @@ export function ThousandGame() {
 
     function handleStartedGame() {
         setStartGame(true);
+    }
+
+    function handleOpenGift() {
+        setOpenGift(true);
     }
 
     useEffect(() => {
@@ -37,8 +43,8 @@ export function ThousandGame() {
 
     const paddingBottom = 16 + (364 - startedDisplay) * (58 / 220);
 
-    return (
-        <div
+    return (<>
+        { !openGift && <div
             className={`${styles.thousand} ${startedDisplay !== 364 ?  !darkTheme? styles.thousandBackground : styles.thousandBackgroundDark : "" }`}
             style={startedDisplay !== 144 ? {
                 display: "flex",
@@ -57,7 +63,7 @@ export function ThousandGame() {
                         </div>
                     </>
                 }
-                <GameBoardVM startGame={handleStartedGame} darkTheme={darkTheme} setDarkTheme={handleDarkTheme} startedDisplay={startedDisplay}/>
+                <GameBoardVM startGame={handleStartedGame} darkTheme={darkTheme} setDarkTheme={handleDarkTheme} startedDisplay={startedDisplay} handleOpenGift={handleOpenGift}/>
                 {startedDisplay === 144 &&
                     <>
                         <ActionBar/>
@@ -65,6 +71,10 @@ export function ThousandGame() {
                     </>
                 }
             </InitialGameStore>
-        </div>
+        </div>}
+            { openGift &&
+                <NE/>
+            }
+        </>
     )
 }

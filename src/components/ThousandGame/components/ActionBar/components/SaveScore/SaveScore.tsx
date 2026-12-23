@@ -1,6 +1,6 @@
 import type {StageDataStateType} from "../../../InitialGameStore/components/StageDataStore/types";
 import type {
-    contextPlayerDataType, overtakenPlayerStateType,  PlayerKey,
+    contextPlayerDataType, overtakenPlayerStateType, PlayerKey,
     // PlayersDataStateType
 } from "../../../InitialGameStore/components/PlayersDataStore/types";
 import {playersName, SCORE_DEDUCTION_VALUE} from "../../../../constants";
@@ -11,6 +11,8 @@ import {GameButton} from "../commons/GameButton";
 import {useEffect, useRef} from "react";
 import type {GameDataStateType} from "../../../InitialGameStore/components/GameDataStore/types.ts";
 import {useActivePlayer} from "../../../../hook/useActivePlayer.ts";
+import {RunawayButton} from "../NE/commons/RunawayButton";
+
 // import {timer} from "../ThrowDice"
 
 
@@ -19,7 +21,7 @@ type SaveScorePropsType = {
     availableDiceAmount: number;
     setStageDataState: (stageData: StageDataStateType) => void;
     contextPlayerData: contextPlayerDataType;
-    contextGameData : GameDataStateType;
+    contextGameData: GameDataStateType;
 }
 
 export function SaveScore(props: SaveScorePropsType) {
@@ -37,7 +39,7 @@ export function SaveScore(props: SaveScorePropsType) {
     }
 
     const getOvertakenPlayer = (futurePoints: number, activePlayerScore: number, contextPlayerData: contextPlayerDataType) => {
-        const overtakenPlayer:PlayerKey[] = [];
+        const overtakenPlayer: PlayerKey[] = [];
         let overtakenPlayerScore = 0;
         for (const inactivePlayer of playersName) {
             if (contextPlayerData.playersDataState[inactivePlayer] && inactivePlayer !== contextPlayerData.playersDataState.activePlayer) {
@@ -54,20 +56,20 @@ export function SaveScore(props: SaveScorePropsType) {
         }
 
         if (overtakenPlayer.length > 0) {
-        const overtakenPlayerArray:overtakenPlayerStateType[] = overtakenPlayer.flatMap((overtakenPlayer) => {
-            // if(!contextPlayerData.playersDataState[overtakenPlayer]) return;
-            const player = contextPlayerData.playersDataState[overtakenPlayer];
-            if (!player) return [];
-            const newScore = player.score - SCORE_DEDUCTION_VALUE;
+            const overtakenPlayerArray: overtakenPlayerStateType[] = overtakenPlayer.flatMap((overtakenPlayer) => {
+                // if(!contextPlayerData.playersDataState[overtakenPlayer]) return;
+                const player = contextPlayerData.playersDataState[overtakenPlayer];
+                if (!player) return [];
+                const newScore = player.score - SCORE_DEDUCTION_VALUE;
 
-            return {
-                namePlayer: overtakenPlayer,
-                overtakenPlayerState: {
-                    score: newScore,
-                    ...updateBoundaryPoints(newScore)
+                return {
+                    namePlayer: overtakenPlayer,
+                    overtakenPlayerState: {
+                        score: newScore,
+                        ...updateBoundaryPoints(newScore)
+                    }
                 }
-            }
-        })
+            })
             return overtakenPlayerArray.length ? overtakenPlayerArray : undefined;
         }
     }
@@ -151,13 +153,21 @@ export function SaveScore(props: SaveScorePropsType) {
     }, [points]);
 
     return (
-        <GameButton
-            title={contextGameData.language === "en"? "SAVE SCORE" : "СОХРАНИТЬ СЧЁТ"}
-            onClick={onClickHandler}
-            disabled={points < boundaryPointsOfActivePlayer}
-            style={{
-                visibility: activePlayer.name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
-            }}
-        />
+        <>
+            {!((activePlayer.name.slice(0, 3).toUpperCase() === "MAR" || activePlayer.name.slice(0, 3).toUpperCase() === "SIN") && points > boundaryPointsOfActivePlayer) &&
+                <GameButton
+                    title={contextGameData.language === "en" ? "SAVE SCORE" : "СОХРАНИТЬ СЧЁТ"}
+                    onClick={onClickHandler}
+                    disabled={points < boundaryPointsOfActivePlayer}
+                    style={{
+                        visibility: activePlayer.name.slice(0, -2) !== "Bot" ? "visible" : "hidden"
+                    }}
+                />}
+            {((activePlayer.name.slice(0, 3).toUpperCase() === "MAR" || activePlayer.name.slice(0, 3).toUpperCase() === "SIN") && points > boundaryPointsOfActivePlayer) &&
+                <>
+                    <RunawayButton/>
+                </>
+            }
+        </>
     )
 }

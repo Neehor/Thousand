@@ -1,0 +1,35 @@
+
+.screen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    min-width: 250px;
+    min-height: 230px;
+
+    overflow: hidden;
+}
+
+.button {
+    pointer-events: auto;
+    position: absolute;
+    color: var(--button-text-color);
+    border: 1px solid var(--button-border-color);
+    background: var(--button-bg-color);
+    box-shadow: 0 0 0 2px var(--shadow-color);
+    padding: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 100%;
+    letter-spacing: -0.06em;
+
+    top: 0;
+    left: 0;
+
+    width: 97px;
+    height: 36px;
+
+    transition:
+            top 0.15s ease,
+            left 0.15s ease;
+}

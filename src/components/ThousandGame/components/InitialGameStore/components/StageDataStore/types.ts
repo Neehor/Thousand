@@ -1,4 +1,4 @@
-export type StageState = 'start' | 'win' | 'pass' | 'inGame';
+export type StageState = 'start' | 'win' | 'pass' | 'inGame' | 'NE' | 'gift';
 
 export type StageDataStateType = {
     droppedDice: number[],
@@ -10,5 +10,5 @@ export type StageDataStateType = {
 
 export type contextStageDataType = {
     stageDataState: StageDataStateType,
-    setStageDataState: (stageData: StageDataStateType) => void
+    setStageDataState: (stageData: Partial<StageDataStateType>) => void
 }
