@@ -8,7 +8,7 @@ type RandomPropsType = {
 
 export function Random(prop: RandomPropsType) {
     const {setStateNE} = prop;
-    const random = Math.floor(Math.random() * 12);
+    const random = Math.floor(Math.random() * 13);
     return (
         <div style={{display: "flex", justifyContent: "space-between", gap:"2rem"}}>
             <img src={`./NE/${random}.png`} alt="NE" style={{height: "90vh", width: "auto"}}/>
