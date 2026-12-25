@@ -12,12 +12,14 @@ export function NE() {
     const [stateNE, setStateNE] = useState<StateType>(state[0]);
     return (
             <>
-            {stateNE === "start" && (
+            {stateNE === "start" && (<>
+                <h1>Who would you like to be today?</h1>
                 <div className={styles.buttonSwitch}>
                 <GameButton title={"NewYear"} onClick={() =>setStateNE("NewYear")}/>
                 <GameButton title={"Random"} onClick={() =>setStateNE("Random")} style={{background:"green"}}/>
                 <GameButton title={"Usual"} onClick={() =>setStateNE("Usual")} style={{background:"red"}}/>
                 </div>
+                </>
             )}
             {stateNE === "NewYear" && (<NewYear setStateNE={setStateNE}/>)}
             {stateNE === "Random" && (<Random setStateNE={setStateNE}/>)}
