@@ -51,7 +51,7 @@ export function RunawayButton() {
                 {contextGameData.gameDataState.language === "en"? "SAVE SCORE" : "СОХРАНИТЬ СЧЁТ"}
             </button>
         </div>
-        {counter>3 && <GameButton
+        {counter>7 && <GameButton
             title={"check lovely treasure"}
             onClick={() => {contextStage.setStageDataState({droppedDice:[],gameCombination:[1,1,1,1,1],stageState:'NE'})}}
         />}

@@ -1,0 +1,40 @@
+.scroll {
+    position: relative;
+    width: 35vw;
+    max-width: 600px;
+    min-height: 800px;
+    aspect-ratio: 3 / 4;
+
+
+    background-image: url("/font1.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+}
+
+.scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.text {
+    position: absolute;
+    inset: 12% 16% 12% 16%;
+
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: "Itim", cursive;
+    color: #493019;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.text::-webkit-scrollbar {
+    display: none;
+}

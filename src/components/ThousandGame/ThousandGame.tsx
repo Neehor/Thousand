@@ -17,7 +17,7 @@ export function ThousandGame() {
     const [startedDisplay, setStartedDisplay] = useState(364);
     const [startGame, setStartGame] = useState(false);
     const [darkTheme, setDarkTheme] = useState(true);
-    const [openGift, setOpenGift] = useState(true);
+    const [openGift, setOpenGift] = useState(false);
 
     function handleDarkTheme() {
         setDarkTheme(prevState => !prevState);
