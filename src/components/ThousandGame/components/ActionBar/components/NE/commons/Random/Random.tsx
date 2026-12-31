@@ -12,7 +12,6 @@ const randomMassive:number[] = []
 
 function getRandom(){
     if (randomMassive.length === 24) {
-        console.log("sda")
         randomMassive.length = 0
         return getRandom()
     }
@@ -26,11 +25,8 @@ function getRandom(){
     }
 }
 
-
-
 export function Random(prop: RandomPropsType) {
     const {setStateNE} = prop;
-    // const [random,setRandom] = useState(getRandom());
     const [random, setRandom] = useState<number>(() => getRandom());
     return (
         <div style={{display: "flex", justifyContent: "space-between", gap:"2rem"}}>
