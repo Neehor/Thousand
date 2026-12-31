@@ -8,13 +8,30 @@ type RandomPropsType = {
     setStateNE: (arg: StateType) => void,
 }
 
+const randomMassive:number[] = []
+
 function getRandom(){
-    return Math.floor(Math.random() * 24)
+    if (randomMassive.length === 24) {
+        console.log("sda")
+        randomMassive.length = 0
+        return getRandom()
+    }
+    const result = Math.floor(Math.random() * 24);
+    if(randomMassive.includes(result)) {
+        return getRandom()
+    }
+    else {
+        randomMassive.push(result)
+        return result
+    }
 }
+
+
 
 export function Random(prop: RandomPropsType) {
     const {setStateNE} = prop;
-    const [random,setRandom] = useState(getRandom());
+    // const [random,setRandom] = useState(getRandom());
+    const [random, setRandom] = useState<number>(() => getRandom());
     return (
         <div style={{display: "flex", justifyContent: "space-between", gap:"2rem"}}>
             <img src={`./NE/${random}.png`} alt="NE" style={{height: "90vh", width: "auto"}}/>
